@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
 
+import { reorderTaskbar } from "../slices/taskbarSlice";
 import { useAppDispatch } from "../store";
 
 /**
@@ -15,10 +16,7 @@ export function useTaskbarManagement() {
 	 */
 	const reorderTaskbarApps = useCallback(
 		(oldIndex: number, newIndex: number) => {
-			dispatch({
-				type: "taskbar/reorderTaskbar",
-				payload: { oldIndex, newIndex },
-			});
+			dispatch(reorderTaskbar({ oldIndex, newIndex }));
 		},
 		[dispatch],
 	);

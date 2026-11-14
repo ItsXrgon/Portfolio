@@ -6,7 +6,8 @@ import Windows from "./Windows/Windows";
 export default function Desktop() {
 	return (
 		<div
-			className="relative bg-desktop-background h-full w-full overflow-hidden"
+			// isolate: keep window z-indexes below the taskbar and menus
+			className="relative isolate bg-desktop-background h-full w-full overflow-hidden"
 			onSelectCapture={(e) => e.stopPropagation()}
 		>
 			<Apps />

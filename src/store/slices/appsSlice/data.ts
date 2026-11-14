@@ -1,57 +1,56 @@
 import { DesktopApp } from "@/store/types";
 
 /**
- * The initial apps loaded into the desktop
- * Positions are now grid cell indices (0-based)
- * Apps are arranged vertically: first column fills top to bottom, then second column, etc.
+ * Initial desktop apps. Position is the grid cell index (column-major).
+ * IDs must not be integer-like: JS sorts those keys numerically.
  */
 export const initialApps: Record<string, DesktopApp> = {
-	"0": {
-		id: "0",
+	terminal: {
+		id: "terminal",
 		name: "Terminal",
 		icon: "terminal",
-		position: 0, // First column, first row (col 0, row 0)
+		position: 0,
 	},
-	"1": {
-		id: "1",
+	github: {
+		id: "github",
 		name: "Github",
 		icon: "github",
-		position: 1, // First column, second row (col 0, row 1)
+		position: 1,
 	},
-	"2": {
-		id: "2",
+	settings: {
+		id: "settings",
 		name: "Settings",
 		icon: "settings",
-		position: 2, // First column, third row (col 0, row 2)
+		position: 2,
 	},
-	"3": {
-		id: "3",
+	curaflow: {
+		id: "curaflow",
 		name: "Curaflow",
 		icon: "curaflow",
-		position: 3, // First column, fourth row (col 0, row 3)
+		position: 3,
 	},
-	"4": {
-		id: "4",
+	"multi-unit-converter": {
+		id: "multi-unit-converter",
 		name: "Multi Unit Converter",
 		icon: "multi_unit_converter",
-		position: 4, // First column, fifth row (col 0, row 4)
+		position: 4,
 	},
-	"5": {
-		id: "5",
+	xrbot: {
+		id: "xrbot",
 		name: "Xrbot - Discord Bot",
 		icon: "xrbot",
-		position: 5, // First column, sixth row (col 0, row 5)
+		position: 5,
 	},
-	"7": {
-		id: "7",
+	"haskell-chess-game": {
+		id: "haskell-chess-game",
 		name: "Haskell Chess Game",
 		icon: "haskell_chess_game",
-		position: 6, // First column, seventh row (col 0, row 6)
+		position: 6,
 	},
-	"8": {
-		id: "8",
+	"virtual-automata": {
+		id: "virtual-automata",
 		name: "Virtual Automata",
 		icon: "virtual_automata",
-		position: 7, // First column, eighth row (col 0, row 7)
+		position: 7,
 	},
 } as const;

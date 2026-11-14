@@ -1,8 +1,9 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import { selectApp } from "./slices/appsSlice";
-import { addToTaskbar } from "./slices/taskbarSlice";
-import { openWindow } from "./slices/windowsSlice";
+import { addToTaskbar, removeFromTaskbar } from "./slices/taskbarSlice";
+import { taskbarSlice } from "./slices/taskbarSlice/slice";
+import { closeWindow, openWindow } from "./slices/windowsSlice";
 import { RootState } from "./store";
 
 // Thunk to open an app
@@ -41,14 +42,11 @@ export const closeApp = createAsyncThunk(
 		const isPinned = state.taskbar[windowId]?.pinned;
 
 		// Close window in windows slice
-		dispatch({ type: "windows/closeWindow", payload: { windowId } });
+		dispatch(closeWindow({ windowId }));
 
 		// Remove from taskbar if not pinned
 		if (!isPinned) {
-			dispatch({
-				type: "taskbar/removeFromTaskbar",
-				payload: { appId: windowId },
-			});
+			dispatch(removeFromTaskbar({ appId: windowId }));
 		}
 	},
 );
@@ -70,7 +68,7 @@ export const pinApp = createAsyncThunk(
 			dispatch(addToTaskbar({ appId, app, pinned: true }));
 		} else {
 			// Just pin the existing item
-			dispatch({ type: "taskbar/pinApp", payload: { appId } });
+			dispatch(taskbarSlice.actions.pinApp({ appId }));
 		}
 	},
 );
@@ -83,11 +81,11 @@ export const unpinApp = createAsyncThunk(
 		const isWindowOpen = Object.keys(state.windows).includes(appId);
 
 		// Unpin in taskbar slice
-		dispatch({ type: "taskbar/unpinApp", payload: { appId } });
+		dispatch(taskbarSlice.actions.unpinApp({ appId }));
 
 		// Remove from taskbar if window is not open
 		if (!isWindowOpen) {
-			dispatch({ type: "taskbar/removeFromTaskbar", payload: { appId } });
+			dispatch(removeFromTaskbar({ appId }));
 		}
 	},
 );

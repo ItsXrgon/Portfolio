@@ -14,7 +14,7 @@ import { DesktopAppContextMenu } from "./DesktopApp/DesktopAppContextMenu";
 export default function DesktopGridSlot({ position }: { position: number }) {
 	const { getAppByPosition } = useGridManagement();
 	const appId = getAppByPosition(position);
-	
+
 	const { setNodeRef } = useDroppable({
 		id: position,
 		data: {

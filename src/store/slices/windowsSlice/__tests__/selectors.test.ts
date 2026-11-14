@@ -86,7 +86,7 @@ describe("Windows Slice Selectors", () => {
 			const selector = selectWindow(windowId);
 			const result = selector(state);
 
-			expect(result).toEqual(state.windows[windowId]);
+			expect(result).toEqual(state.windows[windowId]!);
 		});
 
 		it("should return undefined for non-existent window", () => {

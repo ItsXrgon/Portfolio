@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { DraggableData, Rnd, RndResizeCallback } from "react-rnd";
 
 import { useWindow, useWindowManagement } from "@/store";
@@ -29,12 +29,27 @@ export default function Window({ windowId }: { windowId: string }) {
 		setLocalSize,
 	});
 
-	useEffect(() => {
+	// Re-sync local state when the stored geometry changes (adjust during render)
+	const [synced, setSynced] = useState({
+		size: window.size,
+		position: window.position,
+		isMaximized,
+	});
+	if (
+		synced.size !== window.size ||
+		synced.position !== window.position ||
+		synced.isMaximized !== isMaximized
+	) {
+		setSynced({
+			size: window.size,
+			position: window.position,
+			isMaximized,
+		});
 		if (!isMaximized) {
 			setLocalSize(window.size);
 			setLocalPosition(window.position);
 		}
-	}, [window.size, window.position, isMaximized]);
+	}
 
 	const onDragStart = useCallback(() => {
 		setDragging(true);

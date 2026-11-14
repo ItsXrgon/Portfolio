@@ -1,5 +1,3 @@
-export type { AppsState } from "./types";
+export { selectApp, selectApps } from "./selectors";
 
-export { selectApp, selectApps, selectAppsIds } from "./selectors";
-
-export { default } from "./slice";
+export { default, relocateApp } from "./slice";

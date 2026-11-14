@@ -11,11 +11,7 @@ import Personalization from "./Theme/Personalization";
 import TimeAndLanguage from "./TimeAndLanguage/TimeAndLanguage";
 import "./index.css";
 
-export type SettingsTabs =
-	| "Home"
-	| "Personalization"
-	| "TimeAndLanguage"
-	| "About";
+type SettingsTabs = "Home" | "Personalization" | "TimeAndLanguage" | "About";
 
 const settingsTabsMap = {
 	Home: <Home />,

@@ -6,7 +6,7 @@ import AppSection from "./AppSection/AppSection";
 import SettingsSection from "./SettingsSection/SettingsSection";
 import StartSection from "./StartSection";
 
-export default function Taskbar(): JSX.Element {
+export default function Taskbar() {
 	return (
 		<footer>
 			<Flex

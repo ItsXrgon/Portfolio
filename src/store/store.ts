@@ -1,11 +1,6 @@
-import {
-	Action,
-	ThunkAction,
-	combineReducers,
-	configureStore,
-} from "@reduxjs/toolkit";
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
-import { persistReducer, persistStore } from "redux-persist";
+import { PersistedState, persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
 import appsReducer from "./slices/appsSlice";
@@ -18,14 +13,19 @@ const reducers = combineReducers({
 	windows: windowsReducer,
 });
 
+// Bump when the persisted shape changes; older saved state is discarded.
+const PERSIST_VERSION = 3;
+
 const persistConfig = {
 	key: "root",
 	storage,
-	version: 2,
+	version: PERSIST_VERSION,
 	serialize: true,
 	debounce: 1000,
-	// Disable migrations
-	migrate: () => Promise.resolve(undefined),
+	migrate: (state: PersistedState) =>
+		Promise.resolve(
+			state?._persist?.version === PERSIST_VERSION ? state : undefined,
+		),
 };
 
 const persistedReducer = persistReducer(persistConfig, reducers);
@@ -46,12 +46,6 @@ export const persistor = persistStore(store);
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-export type AppThunk<ReturnType = void> = ThunkAction<
-	ReturnType,
-	RootState,
-	unknown,
-	Action<string>
->;
 
 /**
  * The hook to use the app dispatch
@@ -62,19 +56,3 @@ export const useAppDispatch: () => AppDispatch = useDispatch;
  * The hook to use the app selector
  */
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
-
-/**
- * Purge the store
- */
-export const purgeStore = () => {
-	persistor.purge();
-};
-
-/**
- * Flush the store
- */
-export const flushStore = () => {
-	persistor.flush();
-};
-
-export { store as default };

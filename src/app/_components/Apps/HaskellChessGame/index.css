@@ -1,7 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Figurine&display=swap");
-
 .font-chess {
-	font-family: "Figurine", "Share Tech Mono", "monospace";
+	font-family: "Share Tech Mono", monospace;
 }
 
 .chessboard-scrollbar ::-webkit-scrollbar {

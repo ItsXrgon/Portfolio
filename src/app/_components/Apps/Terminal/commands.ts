@@ -7,7 +7,7 @@ export interface Command<I = void, O = string> {
 	handler: (input: I) => O | Promise<O>;
 }
 
-export function createCommand<I = void, O = string>(config: {
+function createCommand<I = void, O = string>(config: {
 	name: string;
 	description: string;
 	usage?: string;
@@ -17,7 +17,7 @@ export function createCommand<I = void, O = string>(config: {
 }
 
 // Example: help command (no input, string output)
-export const helpCommand: Command<unknown, unknown> = createCommand({
+const helpCommand: Command<unknown, unknown> = createCommand({
 	name: "help",
 	description: "List available commands",
 	usage: "help",
@@ -26,7 +26,7 @@ export const helpCommand: Command<unknown, unknown> = createCommand({
 });
 
 // Example: echo command (string input, string output)
-export const echoCommand: Command<string, string> = createCommand({
+const echoCommand: Command<string, string> = createCommand({
 	name: "echo",
 	description: "Echoes the input text.",
 	usage: "echo [text]",

@@ -1,7 +1,14 @@
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
 import { OpenWindowPayload, WindowActionPayload, WindowsState } from "./types";
-import { createWindow, getNextZIndex, validatePosition } from "./utils";
+import {
+	Z_INDEX_COMPACT_THRESHOLD,
+	compactZIndexes,
+	createWindow,
+	getNextZIndex,
+	isWindowOnTop,
+	validatePosition,
+} from "./utils";
 
 const initialState: WindowsState = {};
 
@@ -108,7 +115,16 @@ export const windowsSlice = createSlice({
 				return;
 			}
 
+			// Runs on every mousedown; avoid no-op state changes
+			if (isWindowOnTop(state, windowId)) {
+				return;
+			}
+
 			window.zIndex = getNextZIndex(state);
+
+			if (window.zIndex > Z_INDEX_COMPACT_THRESHOLD) {
+				compactZIndexes(state);
+			}
 		},
 		minimizeAllWindows(state) {
 			Object.keys(state).forEach((windowId) => {

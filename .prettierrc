@@ -11,5 +11,5 @@
 	"importOrder": ["^@/(.*)$", "^[./]"],
 	"importOrderSeparation": true,
 	"importOrderSortSpecifiers": true,
-	"tailwindConfig": "./tailwind.config.ts"
+	"tailwindStylesheet": "./src/styles/globals.css"
 }

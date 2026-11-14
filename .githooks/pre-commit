@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs knip, lint, typecheck and tests. Skip once with: git commit --no-verify
+bun run check

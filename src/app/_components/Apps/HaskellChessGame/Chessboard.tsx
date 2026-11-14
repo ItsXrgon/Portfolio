@@ -20,6 +20,12 @@ const CHESS_PIECES = [
 	"♟",
 ];
 
+// Deterministic [0, 1) from a seed; keeps render pure
+function pseudoRandom(seed: number) {
+	const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+	return x - Math.floor(x);
+}
+
 export default function Chessboard({
 	appRef,
 }: {
@@ -50,11 +56,13 @@ export default function Chessboard({
 		const totalSquares = rows * cols;
 
 		for (let i = 0; i < totalSquares; i++) {
-			if (Math.random() < 0.25) {
+			if (pseudoRandom(i * 2) < 0.25) {
 				// 25% chance for a chess piece
 				const randomPiece =
 					CHESS_PIECES[
-						Math.floor(Math.random() * CHESS_PIECES.length)
+						Math.floor(
+							pseudoRandom(i * 2 + 1) * CHESS_PIECES.length,
+						)
 					];
 				positions.set(i, randomPiece);
 			}

@@ -16,7 +16,7 @@ describe("Apps Slice", () => {
 
 	describe("relocateApp", () => {
 		it("should relocate an app to a valid empty position", () => {
-			const appId = "0";
+			const appId = "terminal";
 			const newPosition = 100;
 			const action = relocateApp({ appId, position: newPosition });
 
@@ -43,8 +43,8 @@ describe("Apps Slice", () => {
 		});
 
 		it("should handle multiple relocations correctly", () => {
-			const appId1 = "0";
-			const appId2 = "1";
+			const appId1 = "terminal";
+			const appId2 = "github";
 			const newPosition1 = 100;
 			const newPosition2 = 101;
 
@@ -60,5 +60,13 @@ describe("Apps Slice", () => {
 			expect(state[appId1]!.position).toBe(newPosition1);
 			expect(state[appId2]!.position).toBe(newPosition2);
 		});
+	});
+});
+
+describe("initialApps", () => {
+	it("has no integer-like IDs (JS would reorder those keys)", () => {
+		for (const id of Object.keys(initialApps)) {
+			expect(id).not.toMatch(/^\d+$/);
+		}
 	});
 });

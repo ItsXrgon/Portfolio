@@ -1,6 +1,9 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+	// Base for relative OG/Twitter image URLs
+	metadataBase: new URL("https://xrgon.com"),
+
 	// Basic metadata
 	title: "itsXrgon",
 	description: "Browser OS to host my portfolio and other random stuff",

@@ -34,10 +34,8 @@ function getPackageVersion() {
 function generateReleaseVersion() {
 	const gitCommit = getGitCommit();
 	const packageVersion = getPackageVersion();
-	const timestamp = new Date()
-		.toISOString()
-		.replace(/[:.]/g, "-")
-		.split(".")[0];
+	// e.g. 2026-11-14T10-30-00
+	const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, "-");
 
 	if (gitCommit) {
 		return `portfolio@${packageVersion}+${gitCommit}`;

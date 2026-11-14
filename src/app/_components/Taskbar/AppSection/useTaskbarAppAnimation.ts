@@ -3,17 +3,17 @@ import { useEffect, useRef, useState } from "react";
 
 export type BounceDirection = "up" | "down" | "none";
 
-export const BOUNCE_UP: TargetAndTransition = {
+const BOUNCE_UP: TargetAndTransition = {
 	scale: [1, 1.18, 0.88, 1],
 	y: [0, -6, 0, 0],
 };
 
-export const BOUNCE_DOWN: TargetAndTransition = {
+const BOUNCE_DOWN: TargetAndTransition = {
 	scale: [1, 1.18, 0.88, 1],
 	y: [0, 6, 0, 0],
 };
 
-export const BOUNCE_NONE: TargetAndTransition = {
+const BOUNCE_NONE: TargetAndTransition = {
 	scale: 1,
 	y: 0,
 };

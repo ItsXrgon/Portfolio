@@ -34,10 +34,18 @@ export default function Commit({ commit }: { commit: TGithubCommit }) {
 					/>
 				)}
 				<Flex align="center" gap="2">
-					<Label size="md" weight="SemiBold" className=" text-blue-700 ">
+					<Label
+						size="md"
+						weight="SemiBold"
+						className=" text-blue-700 "
+					>
 						{commit.commit.author.name || "Unknown"} —{" "}
 					</Label>
-					<Label size="md" weight="SemiBold" className=" text-blue-700 ">
+					<Label
+						size="md"
+						weight="SemiBold"
+						className=" text-blue-700 "
+					>
 						{commit.commit.author?.date
 							? formatLocaleDateTime(commit.commit.author.date)
 							: ""}

@@ -1,5 +1,3 @@
-import curaflow_title from "@assets/curaflow/curaflow-logo.svg";
-
 import { Flex, Image, Label } from "@/components";
 
 export default function AppHeader() {
@@ -10,7 +8,7 @@ export default function AppHeader() {
 			className="mb-6 p-6 bg-gradient-to-r from-blue-50 to-sky-50 rounded-xl border border-blue-100 shadow-sm"
 		>
 			<Image
-				src={curaflow_title}
+				src="/assets/curaflow/curaflow-logo.svg"
 				width={200}
 				height={200}
 				alt="Curaflow Logo"

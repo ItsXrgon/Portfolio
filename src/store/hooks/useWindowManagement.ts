@@ -2,6 +2,7 @@ import { useCallback, useMemo } from "react";
 
 import { useScreenSize } from "@/hooks";
 
+import { windowsSlice } from "../slices/windowsSlice/slice";
 import { useAppDispatch } from "../store";
 import { closeApp as closeAppThunk, openApp as openAppThunk } from "../thunks";
 import { useWindow } from "./useWindow";
@@ -37,41 +38,35 @@ export function useWindowManagement(windowId: string) {
 	 * Minimize the window
 	 */
 	const minimizeWindow = useCallback(() => {
-		dispatch({ type: "windows/minimizeWindow", payload: { windowId } });
+		dispatch(windowsSlice.actions.minimizeWindow({ windowId }));
 	}, [dispatch, windowId]);
 
 	/**
 	 * Restore the window from minimized state
 	 */
 	const unMinimizeWindow = useCallback(() => {
-		dispatch({
-			type: "windows/unMinimizeWindow",
-			payload: { windowId },
-		});
+		dispatch(windowsSlice.actions.unMinimizeWindow({ windowId }));
 	}, [dispatch, windowId]);
 
 	/**
 	 * Maximize the window
 	 */
 	const maximizeWindow = useCallback(() => {
-		dispatch({ type: "windows/maximizeWindow", payload: { windowId } });
+		dispatch(windowsSlice.actions.maximizeWindow({ windowId }));
 	}, [dispatch, windowId]);
 
 	/**
 	 * Restore the window from maximized state
 	 */
 	const unMaximizeWindow = useCallback(() => {
-		dispatch({
-			type: "windows/unMaximizeWindow",
-			payload: { windowId },
-		});
+		dispatch(windowsSlice.actions.unMaximizeWindow({ windowId }));
 	}, [dispatch, windowId]);
 
 	/**
 	 * Bring the window to the front (highest z-index)
 	 */
 	const bringToFront = useCallback(() => {
-		dispatch({ type: "windows/pushToFront", payload: { windowId } });
+		dispatch(windowsSlice.actions.pushToFront({ windowId }));
 	}, [dispatch, windowId]);
 
 	/**
@@ -82,10 +77,13 @@ export function useWindowManagement(windowId: string) {
 			position: { x: number; y: number },
 			size?: { width: number; height: number },
 		) => {
-			dispatch({
-				type: "windows/relocateWindow",
-				payload: { windowId, position, size },
-			});
+			dispatch(
+				windowsSlice.actions.relocateWindow({
+					windowId,
+					position,
+					size,
+				}),
+			);
 		},
 		[dispatch, windowId],
 	);

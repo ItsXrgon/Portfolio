@@ -31,3 +31,6 @@ sentry.properties
 *.sln
 *.sw?
 .vercel
+
+# TypeScript incremental build cache
+*.tsbuildinfo

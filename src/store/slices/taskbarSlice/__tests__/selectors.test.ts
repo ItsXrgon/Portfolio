@@ -79,7 +79,7 @@ describe("Taskbar Slice Selectors", () => {
 			const selector = selectTaskbarApp(appId);
 			const result = selector(state);
 
-			expect(result).toEqual(state.taskbar[appId]);
+			expect(result).toEqual(state.taskbar[appId]!);
 		});
 
 		it("should return undefined for non-existent app", () => {

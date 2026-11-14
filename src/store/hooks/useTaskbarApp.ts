@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { selectTaskbarApp } from "../slices";
 import { useAppSelector } from "../store";
 
@@ -8,5 +10,6 @@ import { useAppSelector } from "../store";
  * @returns The taskbar app object if found, or undefined if the app isn't in the taskbar
  */
 export function useTaskbarApp(id: string) {
-	return useAppSelector(selectTaskbarApp(id));
+	const selector = useMemo(() => selectTaskbarApp(id), [id]);
+	return useAppSelector(selector);
 }

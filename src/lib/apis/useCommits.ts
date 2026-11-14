@@ -13,7 +13,12 @@ export function useCommits() {
 			fetch(
 				"https://api.github.com/repos/itsXrgon/portfolio/commits",
 			).then((res) => {
-				return res.ok ? (res.json() as Promise<TGithubCommit[]>) : [];
+				if (!res.ok) {
+					throw new Error(
+						`GitHub commits request failed: ${res.status}`,
+					);
+				}
+				return res.json() as Promise<TGithubCommit[]>;
 			}),
 	});
 

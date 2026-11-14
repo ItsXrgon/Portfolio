@@ -44,11 +44,11 @@ describe("Apps Slice Selectors", () => {
 
 	describe("selectApp", () => {
 		it("should select app by ID", () => {
-			const appId = "0";
+			const appId = "terminal";
 			const selector = selectApp(appId);
 			const result = selector(state);
 
-			expect(result).toEqual(initialApps[appId]);
+			expect(result).toEqual(initialApps[appId]!);
 		});
 
 		it("should return undefined for non-existent app", () => {

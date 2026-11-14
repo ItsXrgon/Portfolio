@@ -404,6 +404,82 @@ describe("Windows Slice", () => {
 			expect(newState["test-app"]!.zIndex).toBe(6);
 		});
 
+		it("should not change state when window is already on top", () => {
+			const existingState: WindowsState = {
+				app1: {
+					id: "app1",
+					name: "App 1",
+					icon: "terminal",
+					isMaximized: false,
+					isMinimized: false,
+					zIndex: 1,
+					position: { x: 100, y: 100 },
+					size: { width: 800, height: 600 },
+				},
+				"test-app": {
+					id: "test-app",
+					name: "Test App",
+					icon: "github",
+					isMaximized: false,
+					isMinimized: false,
+					zIndex: 2,
+					position: { x: 200, y: 200 },
+					size: { width: 800, height: 600 },
+				},
+			};
+
+			const newState = windowsSlice(
+				existingState,
+				pushToFront({ windowId: "test-app" }),
+			);
+
+			expect(newState).toBe(existingState);
+		});
+
+		it("should compact z-indexes once they pass the threshold", () => {
+			const existingState: WindowsState = {
+				app1: {
+					id: "app1",
+					name: "App 1",
+					icon: "terminal",
+					isMaximized: false,
+					isMinimized: false,
+					zIndex: 500,
+					position: { x: 100, y: 100 },
+					size: { width: 800, height: 600 },
+				},
+				app2: {
+					id: "app2",
+					name: "App 2",
+					icon: "terminal",
+					isMaximized: false,
+					isMinimized: false,
+					zIndex: 300,
+					position: { x: 100, y: 100 },
+					size: { width: 800, height: 600 },
+				},
+				"test-app": {
+					id: "test-app",
+					name: "Test App",
+					icon: "github",
+					isMaximized: false,
+					isMinimized: false,
+					zIndex: 200,
+					position: { x: 200, y: 200 },
+					size: { width: 800, height: 600 },
+				},
+			};
+
+			const newState = windowsSlice(
+				existingState,
+				pushToFront({ windowId: "test-app" }),
+			);
+
+			expect(newState["app2"]!.zIndex).toBe(1);
+			expect(newState["app1"]!.zIndex).toBe(2);
+			expect(newState["test-app"]!.zIndex).toBe(3);
+		});
+
 		it("should handle pushing non-existent window to front", () => {
 			const action = pushToFront({ windowId: "non-existent" });
 

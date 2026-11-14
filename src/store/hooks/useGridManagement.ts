@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
 
+import { relocateApp as relocateAppAction } from "../slices/appsSlice";
 import { useAppDispatch } from "../store";
 import { useApps } from "./useApps";
 
@@ -17,10 +18,7 @@ export function useGridManagement() {
 	 */
 	const relocateApp = useCallback(
 		(appId: string, position: number) => {
-			dispatch({
-				type: "apps/relocateApp",
-				payload: { appId, position },
-			});
+			dispatch(relocateAppAction({ appId, position }));
 		},
 		[dispatch],
 	);

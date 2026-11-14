@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { selectApp } from "../slices/appsSlice/selectors";
 import { useAppSelector } from "../store";
 
@@ -8,5 +10,6 @@ import { useAppSelector } from "../store";
  * @returns The desktop app object if found, or undefined if the app doesn't exist
  */
 export function useApp(id: string) {
-	return useAppSelector(selectApp(id));
+	const selector = useMemo(() => selectApp(id), [id]);
+	return useAppSelector(selector);
 }

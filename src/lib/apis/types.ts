@@ -224,8 +224,3 @@ export interface TGithubRepo {
 }
 
 export type TGithubRepoLanguages = Record<string, number>;
-
-export interface TGithubError {
-	message: string;
-	documentation_url: string;
-}

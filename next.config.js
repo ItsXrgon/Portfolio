@@ -1,3 +1,6 @@
+import { dirname } from "path";
+import { fileURLToPath } from "url";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	output: "export",
@@ -9,13 +12,15 @@ const nextConfig = {
 			},
 		],
 	},
-	webpack: (config) => {
-		// Handle SVG files as static assets
-		config.module.rules.push({
-			test: /\.svg$/,
-			type: "asset/resource",
-		});
-		return config;
+	// Pin the root; a lockfile higher up would otherwise be picked
+	turbopack: {
+		root: dirname(fileURLToPath(import.meta.url)),
+	},
+	// devicons-react's barrel isn't tree-shakable; import icons individually
+	modularizeImports: {
+		"devicons-react": {
+			transform: "devicons-react/icons/{{member}}",
+		},
 	},
 };
 

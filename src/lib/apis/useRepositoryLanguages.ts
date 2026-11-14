@@ -8,10 +8,10 @@ export function useRepositoryLanguages(repository: TGithubRepo) {
 		isLoading: isLanguagesLoading,
 		isError: isLanguagesError,
 	} = useQuery({
-		queryKey: ["repos_data", repository?.node_id],
+		queryKey: ["repo_languages", repository?.node_id],
 		queryFn: () =>
 			fetch(repository?.languages_url).then((res) => {
-				return res.ok 
+				return res.ok
 					? (res.json() as Promise<TGithubRepoLanguages>)
 					: hardCodedLanguages[repository.node_id];
 			}),

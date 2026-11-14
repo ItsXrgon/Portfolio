@@ -4,7 +4,7 @@ import { initialApps } from "./data";
 
 const initialState = initialApps;
 
-export const appsSlice = createSlice({
+const appsSlice = createSlice({
 	name: "apps",
 	initialState,
 	reducers: {

@@ -1,6 +1,6 @@
 import NextImage, { ImageProps } from "next/image";
 
-export const appIconsMap = {
+const appIconsMap = {
 	github: "/assets/appicons/github.svg",
 	settings: "/assets/appicons/settings.svg",
 	terminal: "/assets/appicons/terminal.svg",

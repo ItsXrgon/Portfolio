@@ -3,10 +3,6 @@ import { DesktopApp, DesktopWindow } from "@/store/types";
 import { WindowsState } from "./types";
 
 // Base window configuration
-export const BASE_WINDOW_CONFIG = {
-	DEFAULT_POSITION: { x: 350, y: 150 },
-	MIN_SIZE: { width: 400, height: 300 },
-} as const;
 
 // Responsive breakpoints for window sizing
 const RESPONSIVE_BREAKPOINTS = {
@@ -162,6 +158,27 @@ export const getNextZIndex = (state: WindowsState): number => {
 		0,
 		...Object.values(state).map((window) => window.zIndex ?? 0),
 	);
-	console.log(maxZIndex);
 	return maxZIndex + 1;
+};
+
+// Persisted z-indexes would otherwise grow without bound
+export const Z_INDEX_COMPACT_THRESHOLD = 100;
+
+// Renumber z-indexes to 1..n, keeping order (mutates draft)
+export const compactZIndexes = (state: WindowsState) => {
+	Object.values(state)
+		.sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0))
+		.forEach((window, index) => {
+			window.zIndex = index + 1;
+		});
+};
+
+export const isWindowOnTop = (state: WindowsState, windowId: string) => {
+	const target = state[windowId];
+	if (!target) return false;
+	return Object.values(state).every(
+		(window) =>
+			window.id === windowId ||
+			(window.zIndex ?? 0) < (target.zIndex ?? 0),
+	);
 };

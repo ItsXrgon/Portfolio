@@ -1,33 +1,69 @@
-// import About from "@/app/_components/Apps/About/About";
-import Curaflow from "@/app/_components/Apps/Curaflow/Curaflow";
-import Github from "@/app/_components/Apps/Github/Github";
-import HaskellChessGame from "@/app/_components/Apps/HaskellChessGame/HaskellChessGame";
-import MUC from "@/app/_components/Apps/MUC/MUC";
-import Settings from "@/app/_components/Apps/Settings/Settings";
-import Terminal from "@/app/_components/Apps/Terminal/Terminal";
-import VirtualAutomata from "@/app/_components/Apps/VirtualAutomata/VirtualAutomata";
-import Xrbot from "@/app/_components/Apps/Xrbot/Xrbot";
+import dynamic from "next/dynamic";
+import { ComponentType } from "react";
+import { useTranslation } from "react-i18next";
+
 import { useWindow } from "@/store";
 
-const AppsMap = {
-	// About,
-	Curaflow,
-	Github,
-	Settings,
-	"Multi Unit Converter": MUC,
-	"Xrbot - Discord Bot": Xrbot,
-	"Haskell Chess Game": HaskellChessGame,
-	Terminal,
-	"Virtual Automata": VirtualAutomata,
+const loading = () => (
+	<div className="flex h-full w-full items-center justify-center text-white/70">
+		Loading…
+	</div>
+);
+
+const AppsMap: Record<string, ComponentType> = {
+	Curaflow: dynamic(
+		() => import("@/app/_components/Apps/Curaflow/Curaflow"),
+		{
+			loading,
+		},
+	),
+	Github: dynamic(() => import("@/app/_components/Apps/Github/Github"), {
+		loading,
+	}),
+	Settings: dynamic(
+		() => import("@/app/_components/Apps/Settings/Settings"),
+		{
+			loading,
+		},
+	),
+	"Multi Unit Converter": dynamic(
+		() => import("@/app/_components/Apps/MUC/MUC"),
+		{ loading },
+	),
+	"Xrbot - Discord Bot": dynamic(
+		() => import("@/app/_components/Apps/Xrbot/Xrbot"),
+		{ loading },
+	),
+	"Haskell Chess Game": dynamic(
+		() =>
+			import("@/app/_components/Apps/HaskellChessGame/HaskellChessGame"),
+		{ loading },
+	),
+	Terminal: dynamic(
+		() => import("@/app/_components/Apps/Terminal/Terminal"),
+		{
+			loading,
+		},
+	),
+	"Virtual Automata": dynamic(
+		() => import("@/app/_components/Apps/VirtualAutomata/VirtualAutomata"),
+		{ loading },
+	),
 };
 
 export default function Content({ windowId }: { windowId: string }) {
-	const window = useWindow(windowId)!;
+	const window = useWindow(windowId);
+	// RTL applies to app content only; follows the resolved language
+	const { i18n } = useTranslation();
+	const Component = window ? AppsMap[window.name] : undefined;
 
-	if (AppsMap[window.name as keyof typeof AppsMap]) {
-		const Component = AppsMap[window.name as keyof typeof AppsMap];
-		return <Component />;
-	}
-
-	return <div className="text-white">This is a default page!</div>;
+	return (
+		<div dir={i18n.dir()} className="h-full w-full">
+			{Component ? (
+				<Component />
+			) : (
+				<div className="text-white">This is a default page!</div>
+			)}
+		</div>
+	);
 }

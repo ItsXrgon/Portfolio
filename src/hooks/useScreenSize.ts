@@ -1,33 +1,63 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 interface ScreenSize {
 	width: number;
 	height: number;
 }
 
-export function useScreenSize(): ScreenSize {
-	const [screenSize, setScreenSize] = useState<ScreenSize>({
-		width: typeof window !== "undefined" ? window.innerWidth : 1920,
-		height: typeof window !== "undefined" ? window.innerHeight : 1080,
-	});
+const SERVER_SNAPSHOT: ScreenSize = { width: 1920, height: 1080 };
 
-	useEffect(() => {
-		function updateScreenSize() {
-			setScreenSize({
-				width: window.innerWidth,
-				height: window.innerHeight,
-			});
+// Shared across all consumers: one resize listener, one update per frame
+let snapshot: ScreenSize | null = null;
+const listeners = new Set<() => void>();
+let frame = 0;
+
+function readSize(): ScreenSize {
+	return { width: window.innerWidth, height: window.innerHeight };
+}
+
+function onResize() {
+	cancelAnimationFrame(frame);
+	frame = requestAnimationFrame(() => {
+		const next = readSize();
+		if (
+			snapshot &&
+			snapshot.width === next.width &&
+			snapshot.height === next.height
+		) {
+			return;
 		}
+		snapshot = next;
+		listeners.forEach((listener) => listener());
+	});
+}
 
-		// Set initial size
-		updateScreenSize();
+function subscribe(listener: () => void) {
+	if (listeners.size === 0) {
+		window.addEventListener("resize", onResize);
+	}
+	listeners.add(listener);
+	return () => {
+		listeners.delete(listener);
+		if (listeners.size === 0) {
+			window.removeEventListener("resize", onResize);
+			cancelAnimationFrame(frame);
+			snapshot = null;
+		}
+	};
+}
 
-		// Add event listener
-		window.addEventListener("resize", updateScreenSize);
+function getSnapshot(): ScreenSize {
+	if (!snapshot) {
+		snapshot = readSize();
+	}
+	return snapshot;
+}
 
-		// Cleanup
-		return () => window.removeEventListener("resize", updateScreenSize);
-	}, []);
+function getServerSnapshot(): ScreenSize {
+	return SERVER_SNAPSHOT;
+}
 
-	return screenSize;
+export function useScreenSize(): ScreenSize {
+	return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

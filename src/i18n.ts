@@ -17,18 +17,17 @@ i18n.use(initReactI18next)
 	.use(LanguageDetector)
 	.init({
 		detection: {
+			// Map e.g. "fr-FR" -> "fr"; anything unsupported falls back to English
 			convertDetectedLanguage: (lng: string) => {
-				if (
-					!lng ||
-					languageOptions.some((option) => option.value === lng)
-				) {
-					return "en";
-				}
-				return lng;
+				const base = lng?.split("-")[0]?.toLowerCase() ?? "";
+				return languageOptions.some((option) => option.value === base)
+					? base
+					: "en";
 			},
 			order: ["localStorage", "navigator"],
 			caches: ["localStorage"],
 		},
+		fallbackLng: "en",
 		interpolation: {
 			escapeValue: false,
 		},
@@ -47,6 +46,15 @@ i18n.use(initReactI18next)
 			},
 		},
 	});
+
+// Sync <html lang>. dir is set per window (Content.tsx); a global rtl breaks the shell
+function syncDocumentLanguage(lng: string) {
+	if (typeof document === "undefined" || !lng) return;
+	document.documentElement.lang = lng;
+}
+
+i18n.on("languageChanged", syncDocumentLanguage);
+syncDocumentLanguage(i18n.language);
 
 export function changeLanguage(language: string) {
 	i18n.changeLanguage(language);

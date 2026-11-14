@@ -17,7 +17,7 @@ export default function Commits() {
 		return <CommitsError />;
 	}
 
-	if (!commits) {
+	if (!commits?.length) {
 		return <CommitsEmpty />;
 	}
 

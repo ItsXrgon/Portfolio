@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { selectWindow } from "../slices";
 import { useAppSelector } from "../store";
 
@@ -8,5 +10,6 @@ import { useAppSelector } from "../store";
  * @returns The window object if found, or undefined if the window doesn't exist
  */
 export function useWindow(id: string) {
-	return useAppSelector(selectWindow(id));
+	const selector = useMemo(() => selectWindow(id), [id]);
+	return useAppSelector(selector);
 }
