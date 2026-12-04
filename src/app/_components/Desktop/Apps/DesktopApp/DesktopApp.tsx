@@ -102,10 +102,10 @@ export default function DesktopApp({ appId }: { appId: string }) {
 			justify="start"
 			gap="2"
 			className={cn(
-				"h-[90%] shrink-0 grow-0 w-[90%] px-2 py-4 text-desktop-app-text cursor-pointer",
-				"focus-visible:outline-2 focus-visible:outline-white",
-				"hover:bg-white/60 hover:backdrop-blur-md rounded-sm hover:text-desktop-app-hover-text",
-				{ "opacity-70 bg-desktop-app-drag-background ": isDragging },
+				"h-fit shrink-0 grow-0 w-[90%] px-2 py-3 cursor-pointer rounded-md border border-transparent transition-colors duration-150",
+				"hover:bg-white/15 hover:border-white/25 active:bg-white/25",
+				"focus-visible:bg-white/15 focus-visible:outline-2 focus-visible:outline-white",
+				{ "opacity-70 bg-white/25": isDragging },
 			)}
 			{...attributes}
 			{...listeners}
@@ -117,7 +117,7 @@ export default function DesktopApp({ appId }: { appId: string }) {
 			<Label
 				size="sm"
 				weight="Normal"
-				className="text-center text-desktop-text"
+				className="text-center text-desktop-text [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]"
 			>
 				{app.name}
 			</Label>
