@@ -17,12 +17,14 @@ export default function Section({ title, children }: SectionProps) {
 				gap="2"
 				className="bg-gradient-to-r from-indigo-600 to-cyan-600 p-3 rounded-t-xl"
 			>
-				<Label size="lg" weight="Bold" className="text-white">
-					<span className="text-orange-300">⚡</span>
+				<Label as="h2" size="lg" weight="Bold" className="text-white">
+					<span aria-hidden="true" className="text-orange-300">
+						⚡
+					</span>{" "}
 					{title}
 				</Label>
 			</Flex>
-			<Flex className="p-6">{children}</Flex>
+			<Flex className="p-4 sm:p-6">{children}</Flex>
 		</Flex>
 	);
 }
