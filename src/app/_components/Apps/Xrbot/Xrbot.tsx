@@ -6,10 +6,89 @@ import {
 	PythonOriginal,
 	ReplitOriginal,
 } from "devicons-react";
+import { ComponentType, ReactNode } from "react";
 
 import { Flex, Image, Label } from "@/components";
 
 import "./index.css";
+
+function Heading({ icon, children }: { icon: string; children: ReactNode }) {
+	return (
+		<Label
+			as="h2"
+			size="lg"
+			weight="Bold"
+			className="text-white flex items-center gap-2"
+		>
+			<span aria-hidden="true">{icon}</span>
+			{children}
+		</Label>
+	);
+}
+
+const FEATURES = [
+	{
+		icon: "🏁",
+		title: "Flag Guesser",
+		text: "Guess the country from its flag: start, guess, end",
+		border: "border-[#FEE75C]/30 hover:border-[#FEE75C]",
+	},
+	{
+		icon: "🎯",
+		title: "Tic Tac Toe",
+		text: "Play against a friend or against the bot",
+		border: "border-[#57F287]/30 hover:border-[#57F287]",
+	},
+	{
+		icon: "📰",
+		title: "Reddit",
+		text: "Top, hot or new posts from a subreddit, and user profiles with karma",
+		border: "border-[#5865F2]/30 hover:border-[#5865F2]",
+	},
+	{
+		icon: "🌦️",
+		title: "Lyrics & Weather",
+		text: "Song lyrics and weather forecasts, scraped from the web",
+		border: "border-[#57F287]/30 hover:border-[#57F287]",
+	},
+	{
+		icon: "🎲",
+		title: "Mini Commands",
+		text: "Coinflip, random numbers, moving or purging messages, memos",
+		border: "border-[#5865F2]/30 hover:border-[#5865F2]",
+	},
+	{
+		icon: "❓",
+		title: "Help",
+		text: "x!help lists every command, grouped by category",
+		border: "border-[#FEE75C]/30 hover:border-[#FEE75C]",
+	},
+];
+
+const STACK: {
+	Icon: ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
+	name: string;
+	role: string;
+}[] = [
+	{ Icon: PythonOriginal, name: "Python", role: "Language" },
+	{ Icon: PythonOriginal, name: "discord.py", role: "Bot framework" },
+	{ Icon: PandasOriginal, name: "pandas + BeautifulSoup", role: "Scraping" },
+	{ Icon: FlaskOriginal, name: "Flask", role: "Keep-alive server" },
+	{ Icon: ReplitOriginal, name: "Replit", role: "Hosting" },
+];
+
+const SCREENSHOTS = [
+	{
+		src: xrbot_tic_tac_toe,
+		title: "Tic Tac Toe",
+		alt: "Discord chat: a player sends x!tictactoe play 4, and Xrbot replies with the updated board image, then plays slot 6",
+	},
+	{
+		src: xrbot_flag_guesser,
+		title: "Flag Guesser",
+		alt: "Discord chat: Xrbot shows flag #1 of 10, the Greek flag, and asks players to pick Christmas Island, Cuba or Greece",
+	},
+];
 
 export default function Xrbot() {
 	return (
@@ -17,17 +96,19 @@ export default function Xrbot() {
 			<Flex
 				isColumn
 				gap="6"
-				className="w-full h-full overflow-y-auto bg-gradient-to-br from-[#2C2F33] to-[#23272A] p-6 rounded-xl shadow-2xl border border-[#5865F2]/20 font-xrbot xrbot-scrollbar"
+				className="w-full h-full overflow-y-auto bg-gradient-to-br from-[#2C2F33] to-[#23272A] p-4 sm:p-14 rounded-xl shadow-2xl border border-[#5865F2]/20 font-xrbot xrbot-scrollbar"
 			>
-				<Flex isColumn gap="4" className="text-center">
+				<Flex isColumn gap="4" align="center" className="text-center">
 					<Flex align="center" justify="center" gap="3">
-						<div className="w-12 h-12 bg-gradient-to-br from-[#5865F2] to-[#57F287] rounded-full flex items-center justify-center">
-							<span className="text-white text-xl font-bold">
-								🤖
-							</span>
+						<div
+							aria-hidden="true"
+							className="w-12 h-12 bg-gradient-to-br from-[#5865F2] to-[#57F287] rounded-full flex items-center justify-center text-xl"
+						>
+							🤖
 						</div>
 						<div>
 							<Label
+								as="h1"
 								size="2xl"
 								weight="Bold"
 								className="text-white"
@@ -35,39 +116,39 @@ export default function Xrbot() {
 								Xrbot
 							</Label>
 							<Flex align="center" gap="2" justify="center">
-								<div className="w-2 h-2 bg-[#57F287] rounded-full animate-pulse"></div>
+								<span
+									aria-hidden="true"
+									className="w-2 h-2 bg-[#99AAB5] rounded-full"
+								/>
 								<Label className="text-[#99AAB5] text-sm">
-									Online
+									Retired · 2022–2024
 								</Label>
 							</Flex>
 						</div>
 					</Flex>
-					<Label className="text-[#99AAB5] leading-relaxed max-w-2xl mx-auto">
-						Discord bot made using Discord.py. The bot has a lot of
-						features and minigames that can be played with friends
-						such as TicTacToe (vs the bot or a friend), Flag
-						guesser, spin the bottle and more.
+					<Label
+						as="p"
+						className="text-[#B9BBBE] leading-relaxed max-w-2xl"
+					>
+						A Discord bot I wrote in Python with discord.py, with
+						minigames, Reddit lookups and web scraping. Commands
+						work with the <code className="text-[#FEE75C]">x!</code>{" "}
+						prefix or as slash commands.
 					</Label>
 					<a
 						href="https://github.com/ItsXrgon/XrBot-DiscordBot"
 						target="_blank"
+						rel="noopener noreferrer"
 						className="inline-flex items-center gap-2 px-4 py-2 bg-[#5865F2] text-white rounded-lg hover:bg-[#4752C4] transition-colors font-medium"
 					>
-						<span>🔗</span>
+						<span aria-hidden="true">🔗</span>
 						View on GitHub
+						<span className="sr-only"> (opens in a new tab)</span>
 					</a>
 				</Flex>
 
-				{/* Screenshots Section */}
 				<Flex isColumn gap="4">
-					<Label
-						size="lg"
-						weight="Bold"
-						className="text-white flex items-center gap-2"
-					>
-						<span>🎮</span>
-						Game Screenshots
-					</Label>
+					<Heading icon="🎮">Game Screenshots</Heading>
 					<Flex
 						gap="4"
 						justify="around"
@@ -75,256 +156,107 @@ export default function Xrbot() {
 						isWrapped
 						className="bg-[#23272A]/50 p-4 rounded-lg border border-[#5865F2]/20"
 					>
-						<div className="group">
-							<Image
-								src={xrbot_tic_tac_toe}
-								width={400}
-								height={400}
-								alt="Xrbot Tic Tac Toe"
-								className="rounded-lg shadow-lg group-hover:shadow-2xl transition-all duration-300 group-hover:scale-105 border-2 border-[#5865F2]/30"
-							/>
-							<Label className="text-center text-[#99AAB5] mt-2 block">
-								Tic Tac Toe
-							</Label>
-						</div>
-						<div className="group">
-							<Image
-								src={xrbot_flag_guesser}
-								width={400}
-								height={400}
-								alt="Xrbot Flag Guesser"
-								className="rounded-lg shadow-lg group-hover:shadow-2xl transition-all duration-300 group-hover:scale-105 border-2 border-[#57F287]/30"
-							/>
-							<Label className="text-center text-[#99AAB5] mt-2 block">
-								Flag Guesser
-							</Label>
-						</div>
+						{SCREENSHOTS.map((shot) => (
+							<figure key={shot.title} className="max-w-full">
+								<Image
+									src={shot.src}
+									width={400}
+									height={400}
+									alt={shot.alt}
+									className="h-auto max-w-full rounded-lg shadow-lg border-2 border-[#5865F2]/30"
+								/>
+								<figcaption className="text-center text-[#99AAB5] mt-2">
+									{shot.title}
+								</figcaption>
+							</figure>
+						))}
 					</Flex>
 				</Flex>
+
 				<Flex isColumn gap="4">
-					<Label
-						size="lg"
-						weight="Bold"
-						className="text-white flex items-center gap-2"
-					>
-						<span>⚡</span>
-						Features
-					</Label>
-					<Flex isWrapped gap="3">
-						<div className="bg-[#23272A] p-3 rounded-lg border border-[#5865F2]/30 hover:border-[#5865F2] transition-colors flex-1 min-w-[200px]">
-							<Label className="text-[#FEE75C] font-semibold mb-2 block">
-								📝 Memos
-							</Label>
-							<Label className="text-[#99AAB5] text-sm">
-								Keeping track of memos and notes
-							</Label>
-						</div>
-						<div className="bg-[#23272A] p-3 rounded-lg border border-[#57F287]/30 hover:border-[#57F287] transition-colors flex-1 min-w-[200px]">
-							<Label className="text-[#FEE75C] font-semibold mb-2 block">
-								🎯 Tic Tac Toe
-							</Label>
-							<Label className="text-[#99AAB5] text-sm">
-								Play against the bot or a friend
-							</Label>
-						</div>
-						<div className="bg-[#23272A] p-3 rounded-lg border border-[#FEE75C]/30 hover:border-[#FEE75C] transition-colors flex-1 min-w-[200px]">
-							<Label className="text-[#FEE75C] font-semibold mb-2 block">
-								🏁 Flag Guesser
-							</Label>
-							<Label className="text-[#99AAB5] text-sm">
-								Test your geography knowledge
-							</Label>
-						</div>
-						<div className="bg-[#23272A] p-3 rounded-lg border border-[#5865F2]/30 hover:border-[#5865F2] transition-colors flex-1 min-w-[200px]">
-							<Label className="text-[#FEE75C] font-semibold mb-2 block">
-								🎲 Random Games
-							</Label>
-							<Label className="text-[#99AAB5] text-sm">
-								Coinflip, spin the bottle, random numbers
-							</Label>
-						</div>
-						<div className="bg-[#23272A] p-3 rounded-lg border border-[#57F287]/30 hover:border-[#57F287] transition-colors flex-1 min-w-[200px]">
-							<Label className="text-[#FEE75C] font-semibold mb-2 block">
-								📤 Message Management
-							</Label>
-							<Label className="text-[#99AAB5] text-sm">
-								Move messages between channels
-							</Label>
-						</div>
-					</Flex>
+					<Heading icon="⚡">Features</Heading>
+					<ul className="flex flex-wrap gap-3">
+						{FEATURES.map((feature) => (
+							<li
+								key={feature.title}
+								className={`bg-[#23272A] p-3 rounded-lg border transition-colors flex-1 min-w-[200px] ${feature.border}`}
+							>
+								<Label
+									as="h3"
+									className="text-[#FEE75C] font-semibold mb-2 block"
+								>
+									<span aria-hidden="true">
+										{feature.icon}
+									</span>{" "}
+									{feature.title}
+								</Label>
+								<Label className="text-[#B9BBBE] text-sm">
+									{feature.text}
+								</Label>
+							</li>
+						))}
+					</ul>
 				</Flex>
+
 				<Flex isColumn gap="4">
-					<Label
-						size="lg"
-						weight="Bold"
-						className="text-white flex items-center gap-2"
-					>
-						<span>🔧</span>
-						How It Works
-					</Label>
+					<Heading icon="🔧">How It Works</Heading>
 					<div className="bg-gradient-to-r from-[#23272A] to-[#2C2F33] p-4 rounded-lg border-l-4 border-[#5865F2]">
-						<Label className="text-[#99AAB5] leading-relaxed">
-							The bot is hosted on{" "}
-							<span className="text-[#FEE75C] font-semibold">
-								Replit
-							</span>{" "}
-							and is always online using the Replit&apos;s Uptime
-							feature. The bot is made using{" "}
-							<span className="text-[#FEE75C] font-semibold">
-								Discord.py
-							</span>{" "}
-							and is hosted on a{" "}
-							<span className="text-[#FEE75C] font-semibold">
-								Flask
-							</span>{" "}
-							server to provide the uptime service.
-							<br />
-							<br />
-							The bot uses{" "}
-							<span className="text-[#57F287] font-semibold">
-								Channel IDs
-							</span>{" "}
-							to identify the channels that the games are ongoing
-							on, allowing multiple games to be played at the same
-							time in different channels.
+						<Label
+							as="p"
+							className="text-[#B9BBBE] leading-relaxed"
+						>
+							Each feature is its own discord.py cog, so I could
+							switch parts of the bot on and off. The music player
+							and a few older commands are still in the repo but
+							no longer loaded.
+						</Label>
+						<Label
+							as="p"
+							className="text-[#B9BBBE] leading-relaxed mt-4"
+						>
+							Games are tracked by channel ID, so several games
+							can run at once in different channels. The bot ran
+							on Replit, with a small Flask server that kept it
+							awake.
 						</Label>
 					</div>
 				</Flex>
+
 				<Flex isColumn gap="4">
-					<Label
-						size="lg"
-						weight="Bold"
-						className="text-white flex items-center gap-2"
-					>
-						<span>💻</span>
-						Tech Stack
-					</Label>
-					<Flex
-						isWrapped
-						gap="4"
-						className="bg-[#23272A]/50 p-4 rounded-lg border border-[#5865F2]/20"
-					>
-						<div className="group">
-							<Flex
-								gap="3"
-								align="center"
-								className="bg-[#23272A] p-3 rounded-lg hover:shadow-lg transition-all duration-300 group-hover:scale-105 border border-[#5865F2]/30"
+					<Heading icon="💻">Tech Stack</Heading>
+					<ul className="flex flex-wrap gap-4 bg-[#23272A]/50 p-4 rounded-lg border border-[#5865F2]/20">
+						{STACK.map(({ Icon, name, role }) => (
+							<li
+								key={name}
+								className="flex items-center gap-3 bg-[#23272A] p-3 rounded-lg border border-[#5865F2]/30"
 							>
-								<PythonOriginal
-									size={48}
-									className="text-[#3776AB]"
-								/>
-								<Flex isColumn gap="1">
-									<Label className="text-sm font-semibold text-white">
-										Python
-									</Label>
-									<Label className="text-xs text-[#99AAB5]">
-										Core Language
-									</Label>
-								</Flex>
-							</Flex>
-						</div>
-						<div className="group">
-							<Flex
-								gap="3"
-								align="center"
-								className="bg-[#23272A] p-3 rounded-lg hover:shadow-lg transition-all duration-300 group-hover:scale-105 border border-[#5865F2]/30"
-							>
-								<ReplitOriginal
-									size={48}
-									className="text-[#F26207]"
-								/>
-								<Flex isColumn gap="1">
-									<Label className="text-sm font-semibold text-white">
-										Replit
-									</Label>
-									<Label className="text-xs text-[#99AAB5]">
-										Hosting Platform
-									</Label>
-								</Flex>
-							</Flex>
-						</div>
-						<div className="group">
-							<Flex
-								gap="3"
-								align="center"
-								className="bg-[#23272A] p-3 rounded-lg hover:shadow-lg transition-all duration-300 group-hover:scale-105 border border-[#57F287]/30"
-							>
-								<PythonOriginal
-									size={48}
-									className="text-[#5865F2]"
-								/>
-								<Flex isColumn gap="1">
-									<Label className="text-sm font-semibold text-white">
-										Discord.py
-									</Label>
-									<Label className="text-xs text-[#99AAB5]">
-										Bot Framework
-									</Label>
-								</Flex>
-							</Flex>
-						</div>
-						<div className="group">
-							<Flex
-								gap="3"
-								align="center"
-								className="bg-[#23272A] p-3 rounded-lg hover:shadow-lg transition-all duration-300 group-hover:scale-105 border border-[#FEE75C]/30"
-							>
-								<FlaskOriginal
-									size={48}
-									className="text-[#000000]"
-								/>
-								<Flex isColumn gap="1">
-									<Label className="text-sm font-semibold text-white">
-										Flask
-									</Label>
-									<Label className="text-xs text-[#99AAB5]">
-										Web Framework
-									</Label>
-								</Flex>
-							</Flex>
-						</div>
-						<div className="group">
-							<Flex
-								gap="3"
-								align="center"
-								className="bg-[#23272A] p-3 rounded-lg hover:shadow-lg transition-all duration-300 group-hover:scale-105 border border-[#57F287]/30"
-							>
-								<PandasOriginal
-									size={48}
-									className="text-[#130654]"
-								/>
-								<Flex isColumn gap="1">
-									<Label className="text-sm font-semibold text-white">
-										Pandas
-									</Label>
-									<Label className="text-xs text-[#99AAB5]">
-										Data Processing
-									</Label>
-								</Flex>
-							</Flex>
-						</div>
-					</Flex>
+								<Icon size={40} aria-hidden />
+								<span className="flex flex-col">
+									<span className="text-sm font-semibold text-white">
+										{name}
+									</span>
+									<span className="text-xs text-[#B9BBBE]">
+										{role}
+									</span>
+								</span>
+							</li>
+						))}
+					</ul>
 				</Flex>
+
 				<Flex isColumn gap="4">
-					<Label
-						size="lg"
-						weight="Bold"
-						className="text-white flex items-center gap-2"
-					>
-						<span>📊</span>
-						Project Status
-					</Label>
+					<Heading icon="📊">Project Status</Heading>
 					<div className="bg-gradient-to-r from-[#57F287]/10 to-[#5865F2]/10 p-4 rounded-lg border border-[#57F287]/30">
-						<Label className="text-[#99AAB5] leading-relaxed">
+						<Label
+							as="p"
+							className="text-[#B9BBBE] leading-relaxed"
+						>
 							This was my{" "}
 							<span className="text-[#FEE75C] font-semibold">
 								first project ever
-							</span>{" "}
-							and serves as a foundation for my development
-							journey. The bot is currently active and being used
-							by Discord communities, demonstrating the practical
-							application of Python and Discord API integration.
+							</span>
+							. It&apos;s no longer maintained; the last update
+							was in 2024.
 						</Label>
 					</div>
 				</Flex>
