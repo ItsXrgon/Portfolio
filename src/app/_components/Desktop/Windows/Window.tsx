@@ -133,6 +133,8 @@ export default function Window({
 			onDrag={onDrag}
 			onDragStop={onDragStop}
 			dragHandleClassName="dragHandle"
+			// Touch drags cancel taps; keep controls in the title bar tappable
+			cancel="button, a, input, [role=button]"
 			enableResizing={!isMaximized && !isMinimized}
 			minHeight={responsiveConfig.MIN_SIZE.height}
 			minWidth={responsiveConfig.MIN_SIZE.width}
