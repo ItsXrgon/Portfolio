@@ -68,7 +68,7 @@ export default function HaskellChessGame() {
 			<Flex
 				isColumn
 				gap="10"
-				className="w-full h-full p-4 sm:p-14 overflow-y-auto chessboard-scrollbar relative"
+				className="w-full h-full p-4 @lg:p-14 overflow-y-auto chessboard-scrollbar relative"
 			>
 				<AppHeader />
 				<Section title="Project Overview">

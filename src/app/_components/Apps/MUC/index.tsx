@@ -121,7 +121,7 @@ export default function MUC() {
 			<Flex
 				isColumn
 				gap="6"
-				className="w-full h-full overflow-y-auto muc-paper p-4 sm:p-14 font-muc muc-scrollbar"
+				className="w-full h-full overflow-y-auto muc-paper p-4 @lg:p-14 font-muc muc-scrollbar"
 			>
 				<AppHeader />
 				<Section title="Project Overview">
@@ -132,7 +132,7 @@ export default function MUC() {
 							like a recipe or a trip log, finds every measurement
 							in it, and converts all of them in place.
 						</Label>
-						<div className="bg-gradient-to-r from-cyan-50 to-indigo-50 p-4 rounded-lg border-l-4 border-cyan-500">
+						<div className="bg-linear-to-r from-cyan-50 to-indigo-50 p-4 rounded-lg border-l-4 border-cyan-500">
 							<Label
 								as="p"
 								className="text-gray-700 leading-relaxed"
@@ -197,7 +197,7 @@ export default function MUC() {
 						{STEPS.map((step) => (
 							<li
 								key={step.title}
-								className={`flex flex-col items-center bg-white p-4 rounded-lg border min-w-[200px] flex-1 ${step.border}`}
+								className={`flex flex-col items-center bg-white p-4 rounded-lg border min-w-50 flex-1 ${step.border}`}
 							>
 								<span
 									aria-hidden="true"

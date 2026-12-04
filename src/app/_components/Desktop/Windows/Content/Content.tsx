@@ -62,7 +62,11 @@ export default function Content({
 	const Component = AppsMap[name];
 
 	return (
-		<div dir={i18n.dir()} className="h-full w-full">
+		// @container: apps size to the window, not the viewport
+		<div
+			dir={i18n.dir()}
+			className="@container h-full w-full wrap-break-word"
+		>
 			{Component ? (
 				<Component appId={windowId} />
 			) : (

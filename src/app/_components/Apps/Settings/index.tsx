@@ -55,33 +55,40 @@ export default function Settings() {
 				backgroundSize: "32px 32px",
 			}}
 		>
-			<Flex className="h-full w-full overflow-y-auto">
-				<Flex
-					isColumn
-					className="w-48 shrink-0 grow-0 overflow-y-hidden gap-2 p-4"
-				>
+			{/* Tabs sit in a row on top in narrow windows, as a sidebar when wide */}
+			<Flex className="h-full w-full flex-col overflow-hidden @xl:flex-row">
+				<Flex className="shrink-0 grow-0 gap-2 overflow-x-auto p-2 @xl:w-48 @xl:flex-col @xl:overflow-x-hidden @xl:overflow-y-auto @xl:p-4">
 					{Object.keys(settingsTabsMap).map((tab) => (
-						<div
+						<button
+							type="button"
 							key={tab}
-							className={`relative mb-2 cursor-pointer rounded-lg bg-yellow-100 shadow-lg border-2 border-dashed border-yellow-300 transition-all duration-200 hover:scale-105 hover:shadow-xl ${activeTab === tab ? "after:absolute after:left-2 after:right-2 after:bottom-1 after:h-1 after:bg-blue-400 after:rounded-full after:animate-pulse" : ""}`}
+							aria-pressed={activeTab === tab}
+							className={`relative shrink-0 cursor-pointer @xl:mb-2 focus-visible:outline-2 focus-visible:outline-blue-300 rounded-lg bg-yellow-100 shadow-lg border-2 border-dashed border-yellow-300 transition-all duration-200 hover:scale-105 hover:shadow-xl ${activeTab === tab ? "after:absolute after:left-2 after:right-2 after:bottom-1 after:h-1 after:bg-blue-400 after:rounded-full after:animate-pulse" : ""}`}
 							onClick={() => setActiveTab(tab)}
 						>
-							<div className="flex flex-col items-center gap-1 py-3">
-								<span className="text-blue-900">
+							<div className="flex flex-col items-center gap-1 px-3 py-2 @xl:py-3">
+								<span
+									className="text-blue-900"
+									aria-hidden="true"
+								>
 									{settingsTabsIcons[tab as SettingsTabs]}
 								</span>
 								<Label
 									size="md"
 									weight="Bold"
-									className=" text-blue-900"
+									className="whitespace-nowrap text-xs text-blue-900 @xl:text-base"
 								>
 									{t(settingsTabsTitles[tab as SettingsTabs])}
 								</Label>
 							</div>
-						</div>
+						</button>
 					))}
 				</Flex>
-				<Flex isColumn gap="4" className="w-full overflow-y-auto p-4">
+				<Flex
+					isColumn
+					gap="4"
+					className="min-h-0 w-full flex-1 overflow-y-auto p-3 @xl:p-4"
+				>
 					<Flex isColumn gap="1">
 						<Label
 							size="2xl"
@@ -111,7 +118,7 @@ export default function Settings() {
 							animate={{ opacity: 1, y: 0 }}
 							exit={{ opacity: 0, y: -16 }}
 							transition={{ duration: 0.2, ease: "easeOut" }}
-							className="rounded-xl bg-white/90 p-6 shadow-xl border-2 border-dashed border-blue-300"
+							className="rounded-xl bg-white/90 p-3 @lg:p-6 shadow-xl border-2 border-dashed border-blue-300"
 						>
 							{settingsTabsMap[activeTab as SettingsTabs]}
 						</motion.div>

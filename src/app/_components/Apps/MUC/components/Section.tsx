@@ -15,7 +15,7 @@ export default function Section({ title, children }: SectionProps) {
 			<Flex
 				align="center"
 				gap="2"
-				className="bg-gradient-to-r from-indigo-600 to-cyan-600 p-3 rounded-t-xl"
+				className="bg-linear-to-r from-indigo-600 to-cyan-600 p-3 rounded-t-xl"
 			>
 				<Label as="h2" size="lg" weight="Bold" className="text-white">
 					<span aria-hidden="true" className="text-orange-300">
@@ -24,7 +24,7 @@ export default function Section({ title, children }: SectionProps) {
 					{title}
 				</Label>
 			</Flex>
-			<Flex className="p-4 sm:p-6">{children}</Flex>
+			<div className="min-w-0 p-4 @lg:p-6">{children}</div>
 		</Flex>
 	);
 }

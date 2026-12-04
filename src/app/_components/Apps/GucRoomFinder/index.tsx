@@ -21,7 +21,7 @@ const isFree = (day: number, slot: number) => (day * 3 + slot * 5) % 7 < 2;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
 	return (
-		<section className="rounded-xl border border-amber-200 bg-white p-4 sm:p-6 shadow-sm">
+		<section className="rounded-xl border border-amber-200 bg-white p-4 @lg:p-6 shadow-sm">
 			<Label
 				as="h2"
 				size="xl"
@@ -88,9 +88,9 @@ export default function GucRoomFinder() {
 			<Flex
 				isColumn
 				gap="6"
-				className="h-full w-full overflow-y-auto p-4 sm:p-14"
+				className="h-full w-full overflow-y-auto p-4 @lg:p-14"
 			>
-				<header className="rounded-xl bg-slate-800 p-4 sm:p-6 text-white shadow-lg">
+				<header className="rounded-xl bg-slate-800 p-4 @lg:p-6 text-white shadow-lg">
 					<Flex align="center" gap="4" isWrapped>
 						<Image
 							src="/assets/appicons/guc-room-finder.svg"
@@ -103,7 +103,7 @@ export default function GucRoomFinder() {
 								as="h1"
 								size="3xl"
 								weight="Bold"
-								className="block tracking-normal text-2xl sm:text-3xl text-white"
+								className="block tracking-normal text-2xl @lg:text-3xl text-white"
 							>
 								GUC Empty Room Finder
 							</Label>
@@ -186,7 +186,7 @@ export default function GucRoomFinder() {
 				</Section>
 
 				<Section title="How It Works">
-					<ol className="grid gap-3 sm:grid-cols-3">
+					<ol className="grid gap-3 @lg:grid-cols-3">
 						{STEPS.map((step, i) => (
 							<li
 								key={step.title}

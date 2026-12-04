@@ -96,13 +96,13 @@ export default function Xrbot() {
 			<Flex
 				isColumn
 				gap="6"
-				className="w-full h-full overflow-y-auto bg-gradient-to-br from-[#2C2F33] to-[#23272A] p-4 sm:p-14 font-xrbot xrbot-scrollbar"
+				className="w-full h-full overflow-y-auto bg-linear-to-br from-[#2C2F33] to-[#23272A] p-4 @lg:p-14 font-xrbot xrbot-scrollbar"
 			>
 				<Flex isColumn gap="4" align="center" className="text-center">
 					<Flex align="center" justify="center" gap="3">
 						<div
 							aria-hidden="true"
-							className="w-12 h-12 bg-gradient-to-br from-[#5865F2] to-[#57F287] rounded-full flex items-center justify-center text-xl"
+							className="w-12 h-12 bg-linear-to-br from-[#5865F2] to-[#57F287] rounded-full flex items-center justify-center text-xl"
 						>
 							🤖
 						</div>
@@ -179,7 +179,7 @@ export default function Xrbot() {
 						{FEATURES.map((feature) => (
 							<li
 								key={feature.title}
-								className={`bg-[#23272A] p-3 rounded-lg border transition-colors flex-1 min-w-[200px] ${feature.border}`}
+								className={`bg-[#23272A] p-3 rounded-lg border transition-colors flex-1 min-w-50 ${feature.border}`}
 							>
 								<Label
 									as="h3"
@@ -200,7 +200,7 @@ export default function Xrbot() {
 
 				<Flex isColumn gap="4">
 					<Heading icon="🔧">How It Works</Heading>
-					<div className="bg-gradient-to-r from-[#23272A] to-[#2C2F33] p-4 rounded-lg border-l-4 border-[#5865F2]">
+					<div className="bg-linear-to-r from-[#23272A] to-[#2C2F33] p-4 rounded-lg border-l-4 border-[#5865F2]">
 						<Label
 							as="p"
 							className="text-[#B9BBBE] leading-relaxed"
@@ -246,7 +246,7 @@ export default function Xrbot() {
 
 				<Flex isColumn gap="4">
 					<Heading icon="📊">Project Status</Heading>
-					<div className="bg-gradient-to-r from-[#57F287]/10 to-[#5865F2]/10 p-4 rounded-lg border border-[#57F287]/30">
+					<div className="bg-linear-to-r from-[#57F287]/10 to-[#5865F2]/10 p-4 rounded-lg border border-[#57F287]/30">
 						<Label
 							as="p"
 							className="text-[#B9BBBE] leading-relaxed"

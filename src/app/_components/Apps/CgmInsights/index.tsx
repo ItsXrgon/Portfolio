@@ -12,7 +12,7 @@ import "./index.css";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
 	return (
-		<section className="rounded-xl border border-teal-500/20 bg-slate-900/70 p-4 sm:p-6">
+		<section className="rounded-xl border border-teal-500/20 bg-slate-900/70 p-4 @lg:p-6">
 			<Label
 				as="h2"
 				size="xl"
@@ -107,9 +107,9 @@ export default function CgmInsights() {
 			<Flex
 				isColumn
 				gap="6"
-				className="h-full w-full overflow-y-auto bg-gradient-to-b from-slate-900 to-slate-950 p-4 sm:p-14"
+				className="h-full w-full overflow-y-auto bg-linear-to-b from-slate-900 to-slate-950 p-4 @lg:p-14"
 			>
-				<header className="rounded-xl border border-teal-500/30 bg-gradient-to-br from-teal-900/60 to-cyan-900/40 p-4 sm:p-6">
+				<header className="rounded-xl border border-teal-500/30 bg-linear-to-br from-teal-900/60 to-cyan-900/40 p-4 @lg:p-6">
 					<Flex align="center" gap="4" isWrapped>
 						<Image
 							src="/assets/appicons/cgm-insights.svg"
@@ -122,7 +122,7 @@ export default function CgmInsights() {
 								as="h1"
 								size="3xl"
 								weight="Bold"
-								className="block tracking-normal text-white text-2xl sm:text-3xl"
+								className="block tracking-normal text-white text-2xl @lg:text-3xl"
 							>
 								CGM Insights
 							</Label>
@@ -219,7 +219,7 @@ export default function CgmInsights() {
 						variation and GMI (glucose management indicator), plus
 						time in each of the consensus ranges (mg/dL):
 					</p>
-					<ul className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+					<ul className="grid grid-cols-2 gap-2 @lg:grid-cols-5">
 						{RANGES.map((range) => (
 							<li
 								key={range.name}
@@ -242,7 +242,7 @@ export default function CgmInsights() {
 
 				<Section title="API">
 					<div className="overflow-x-auto">
-						<table className="w-full min-w-[480px] text-left text-sm">
+						<table className="w-full min-w-120 text-left text-sm">
 							<caption className="sr-only">
 								CGM Insights API endpoints
 							</caption>

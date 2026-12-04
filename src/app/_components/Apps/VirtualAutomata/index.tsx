@@ -110,7 +110,7 @@ export default function VirtualAutomata() {
 		<div className="relative w-full h-full paper-bg font-automata automata-scrollbar">
 			<Flex
 				isColumn
-				className="@container w-full h-full overflow-y-auto relative p-4 sm:p-14"
+				className="@container w-full h-full overflow-y-auto relative p-4 @lg:p-14"
 			>
 				<header className="mb-8 text-center">
 					<StateDiagram />
@@ -125,7 +125,7 @@ export default function VirtualAutomata() {
 						as="h1"
 						size="4xl"
 						weight="Bold"
-						className="mt-2 block text-3xl sm:text-4xl tracking-normal text-black"
+						className="mt-2 block text-3xl @lg:text-4xl tracking-normal text-black"
 					>
 						Virtual Automata
 					</Label>
@@ -235,7 +235,7 @@ export default function VirtualAutomata() {
 					Each participant built a finite automaton, a PDA and a
 					Turing machine on a Quest 3, then filled in a feedback form
 					and the System Usability Scale (SUS).
-					<ul className="my-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+					<ul className="my-4 grid grid-cols-1 gap-3 @lg:grid-cols-2">
 						{RESULTS.map((r) => (
 							<li
 								key={r.label}

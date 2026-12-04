@@ -1,7 +1,7 @@
 ---
 paths:
-  - "src/app/_components/Apps/**"
-  - "src/app/_components/Desktop/Windows/Content/**"
+    - "src/app/_components/Apps/**"
+    - "src/app/_components/Desktop/Windows/Content/**"
 ---
 
 # Apps
@@ -38,4 +38,4 @@ Rules:
 - Decorative icons and emoji get `aria-hidden="true"`; decorative images get `alt=""`.
 - External links: `target="_blank" rel="noopener noreferrer"` plus `<span className="sr-only"> (opens in a new tab)</span>`.
 - Every form field has a label or `aria-label`.
-- Layouts must work at 375px wide: stack images above text on small screens and use responsive padding (`p-4 sm:p-14`).
+- Layouts must work at 375px wide: stack images above text on small screens and use responsive padding (`p-4 @lg:p-14`, container queries on the window, not viewport `sm:`).

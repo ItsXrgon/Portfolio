@@ -15,7 +15,7 @@ export default function AppHeader() {
 			<HaskellOriginal size={40} aria-hidden="true" />
 			<Label
 				as="h1"
-				className="text-xl sm:text-2xl font-bold"
+				className="text-xl @lg:text-2xl font-bold"
 				style={{ color: "#5e5086" }}
 			>
 				Haskell Chess Game: Chess in Pure Functions

@@ -6,7 +6,7 @@ export default function AppHeader() {
 			isColumn
 			align="center"
 			gap="4"
-			className="shrink-0 overflow-hidden p-4 pb-0 sm:p-6 sm:pb-0 bg-gradient-to-br from-indigo-50 to-cyan-50 rounded-xl border border-indigo-200 shadow-lg"
+			className="shrink-0 overflow-hidden p-4 pb-0 @lg:p-6 @lg:pb-0 bg-linear-to-br from-indigo-50 to-cyan-50 rounded-xl border border-indigo-200 shadow-lg"
 		>
 			<Flex align="center" gap="4" isWrapped justify="center">
 				<Image
@@ -44,7 +44,7 @@ export default function AppHeader() {
 			</Flex>
 			<div
 				aria-hidden="true"
-				className="muc-ruler -mx-4 sm:-mx-6 h-10 self-stretch"
+				className="muc-ruler -mx-4 @lg:-mx-6 h-10 self-stretch"
 			/>
 		</Flex>
 	);
