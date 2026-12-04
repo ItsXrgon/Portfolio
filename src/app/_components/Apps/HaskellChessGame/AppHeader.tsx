@@ -18,7 +18,7 @@ export default function AppHeader() {
 				className="text-xl sm:text-2xl font-bold"
 				style={{ color: "#5e5086" }}
 			>
-				Haskell Chess Engine: A Functional Approach to Chess AI
+				Haskell Chess Game: Chess in Pure Functions
 			</Label>
 		</Flex>
 	);

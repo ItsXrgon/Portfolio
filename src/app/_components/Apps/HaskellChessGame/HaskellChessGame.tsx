@@ -1,5 +1,5 @@
 import { HaskellOriginal } from "devicons-react";
-import { useRef } from "react";
+import { ReactNode, useRef } from "react";
 
 import { Flex, Label } from "@/components";
 
@@ -7,6 +7,54 @@ import AppHeader from "./AppHeader";
 import Chessboard from "./Chessboard";
 import Section from "./Section";
 import "./index.css";
+
+function Block({
+	icon,
+	title,
+	children,
+}: {
+	icon: string;
+	title: string;
+	children: ReactNode;
+}) {
+	return (
+		<div className="pl-4 border-l-2 border-amber-900">
+			<Label
+				as="h3"
+				size="lg"
+				weight="SemiBold"
+				className="text-amber-700 mb-3 block text-lg"
+			>
+				<span aria-hidden="true">{icon}</span> {title}
+			</Label>
+			{children}
+		</div>
+	);
+}
+
+function List({ items }: { items: string[] }) {
+	return (
+		<ul className="list-disc list-inside space-y-2 text-gray-700 ml-2">
+			{items.map((item) => (
+				<li key={item}>{item}</li>
+			))}
+		</ul>
+	);
+}
+
+function Chip({ children }: { children: ReactNode }) {
+	return (
+		<li className="bg-amber-50 border border-amber-900 p-2 rounded-lg text-amber-800 font-medium">
+			{children}
+		</li>
+	);
+}
+
+const SESSION = `ghci> let b = setBoard
+ghci> suggestMove (N ('g',1)) b
+[('f',3),('h',3)]
+ghci> let b2 = move (P ('e',2)) ('e',4) b
+ghci> putStr (visualizeBoard b2)`;
 
 export default function HaskellChessGame() {
 	const ref = useRef<HTMLDivElement | null>(null);
@@ -24,213 +72,118 @@ export default function HaskellChessGame() {
 			>
 				<AppHeader />
 				<Section title="Project Overview">
-					This project is a chess game implementation written in
-					Haskell, developed as a university assignment to explore the
-					functional programming paradigm. It demonstrates how
-					Haskell&apos;s strong type system and pure functions can be
-					used to implement game logic in an elegant and mathematical
-					way.
+					A two-player chess engine I wrote in Haskell for a
+					university course on functional programming. The whole game
+					is one module of pure functions: every move takes a board
+					and returns a new one, and illegal moves are caught before
+					they ever reach the board.
 					<br />
 					<br />
-					The project showcases fundamental chess mechanics including
-					piece movement validation, board state management, and
-					turn-based gameplay using algebraic notation (a1-h8).
+					There is no GUI. You play it from GHCi by calling the
+					engine&apos;s functions, and the board is printed as text.
 				</Section>
 				<Section title="Project Status">
-					This project was completed as part of university coursework
-					to learn functional programming concepts. It serves as a
-					learning exercise demonstrating Haskell&apos;s capabilities
-					for game development and algorithmic problem-solving.
+					Finished in 2023 as coursework. It covers how every piece
+					moves and captures, but not the special rules: castling, en
+					passant, promotion, check and checkmate were outside the
+					assignment&apos;s scope.
 				</Section>
 				<Section title="Features">
 					<Flex isColumn gap="6">
-						<div className="pl-4 border-l-2 border-amber-900">
-							<Label
-								as="h3"
-								size="lg"
-								weight="SemiBold"
-								className="text-amber-700 mb-3 block text-lg"
-							>
-								<span aria-hidden="true">♔</span> Core Game
-								Logic
-							</Label>
-							<ul className="list-disc list-inside space-y-2 text-gray-700 ml-2">
+						<Block icon="♔" title="Rules">
+							<List
+								items={[
+									"Moves for all six pieces: pawn, knight, bishop, rook, queen and king",
+									"Pawn single and double pushes, and diagonal captures",
+									"Sliding pieces can't jump over others",
+									"Captures, and no landing on your own pieces",
+									"Strict turn order, White first",
+								]}
+							/>
+						</Block>
+						<Block icon="♖" title="API">
+							<ul className="space-y-2 text-gray-700 ml-2">
 								<li>
-									Complete chess board representation using
-									algebraic notation
+									<code>setBoard</code>: a new game in the
+									starting position
 								</li>
 								<li>
-									All six piece types (Pawn, Knight, Bishop,
-									Rook, Queen, King)
-								</li>
-								<li>Piece movement validation for each type</li>
-								<li>
-									Turn-based gameplay (White/Black
-									alternating)
+									<code>visualizeBoard</code>: the board as
+									text
 								</li>
 								<li>
-									Board state management and piece tracking
-								</li>
-							</ul>
-						</div>
-						<div className="pl-4 border-l-2 border-amber-900">
-							<Label
-								as="h3"
-								size="lg"
-								weight="SemiBold"
-								className="text-amber-700 mb-3 block text-lg"
-							>
-								<span aria-hidden="true">♖</span> Move
-								Validation
-							</Label>
-							<ul className="list-disc list-inside space-y-2 text-gray-700 ml-2">
-								<li>Legal move checking for all piece types</li>
-								<li>Boundary checking (board limits)</li>
-								<li>Path obstruction detection</li>
-								<li>
-									Pawn special moves (first move 2 squares)
+									<code>isLegal</code>: whether a piece can
+									move to a square
 								</li>
 								<li>
-									Diagonal and horizontal movement validation
+									<code>suggestMove</code>: every legal square
+									for a piece
+								</li>
+								<li>
+									<code>move</code>: the next board, or an
+									error for an illegal move or the wrong turn
 								</li>
 							</ul>
-						</div>
-						<div className="pl-4 border-l-2 border-amber-900">
-							<Label
-								as="h3"
-								size="lg"
-								weight="SemiBold"
-								className="text-amber-700 mb-3 block text-lg"
-							>
-								<span aria-hidden="true">♕</span> User Interface
-							</Label>
-							<ul className="list-disc list-inside space-y-2 text-gray-700 ml-2">
-								<li>Terminal-based board visualization</li>
-								<li>
-									Clear piece representation (P, N, B, R, Q, K
-									with color)
-								</li>
-								<li>Current player turn display</li>
-								<li>Move suggestion functionality</li>
-							</ul>
-						</div>
+						</Block>
+						<Block icon="♕" title="A session in GHCi">
+							<pre className="overflow-x-auto rounded-lg bg-amber-50 border border-amber-900 p-3 text-sm text-amber-900">
+								<code>{SESSION}</code>
+							</pre>
+						</Block>
 					</Flex>
 				</Section>
-				<Section title="Development Process">
+				<Section title="How It Works">
 					<Flex isColumn gap="6">
-						<div className="pl-4 border-l-2 border-amber-900">
+						<Block icon="🏗️" title="Data Model">
 							<Label
-								as="h3"
-								size="lg"
-								weight="SemiBold"
-								className="text-amber-700 mb-3 block text-lg"
+								as="p"
+								className="text-gray-700 leading-relaxed"
 							>
-								<span aria-hidden="true">⚡</span> Functional
-								Programming Approach
+								A square is a <code>(Char, Int)</code> pair like{" "}
+								<code>(&apos;e&apos;, 4)</code>. Each piece is a
+								constructor that carries its square, and a board
+								is a tuple of the player to move and the white
+								and black piece lists.
 							</Label>
-							<Label className="text-gray-700 leading-relaxed">
-								The project leverages Haskell&apos;s pure
-								functions, pattern matching, and recursive
-								algorithms to implement chess logic. Each piece
-								type is represented as a data constructor, and
-								move validation uses recursive functions to
-								check paths and legality.
-							</Label>
-						</div>
-						<div className="pl-4 border-l-2 border-amber-900">
+						</Block>
+						<Block icon="⚡" title="Move Validation">
 							<Label
-								as="h3"
-								size="lg"
-								weight="SemiBold"
-								className="text-amber-700 mb-3 block text-lg"
+								as="p"
+								className="text-gray-700 leading-relaxed"
 							>
-								<span aria-hidden="true">🏗️</span> Data
-								Structures
+								Legality is pattern matching on the piece type,
+								plus recursive walks along diagonals, ranks and
+								files to check that the path is clear.{" "}
+								<code>suggestMove</code> is just{" "}
+								<code>isLegal</code> filtered over all 64
+								squares.
 							</Label>
-							<Label className="text-gray-700 leading-relaxed">
-								The board is represented using tuples and lists,
-								with pieces stored as algebraic data types. The
-								game state tracks current player, white pieces,
-								and black pieces separately for efficient
-								manipulation.
-							</Label>
-						</div>
+						</Block>
 					</Flex>
 				</Section>
 				<Section title="Tech Stack">
 					<Flex isColumn gap="6">
-						<div className="pl-4 border-l-2 border-amber-900">
-							<Label
-								as="h3"
-								size="lg"
-								weight="SemiBold"
-								className="text-amber-700 mb-3 block text-lg"
+						<Block icon="💻" title="Language">
+							<Flex
+								gap="2"
+								align="center"
+								className="w-fit bg-amber-50 border border-amber-900 p-3 rounded-lg"
 							>
-								<span aria-hidden="true">💻</span> Programming
-								Language
-							</Label>
-							<Flex isWrapped gap="4">
-								<Flex
-									gap="2"
-									align="center"
-									className="bg-amber-50 border border-amber-900 p-3 rounded-lg hover:bg-amber-100 transition-colors"
-								>
-									<HaskellOriginal aria-hidden="true" />
-									<Label className="text-lg font-semibold text-amber-800">
-										Haskell
-									</Label>
-								</Flex>
+								<HaskellOriginal aria-hidden="true" />
+								<Label className="text-lg font-semibold text-amber-800">
+									Haskell
+								</Label>
 							</Flex>
-						</div>
-						<div className="pl-4 border-l-2 border-amber-900">
-							<Label
-								as="h3"
-								size="lg"
-								weight="SemiBold"
-								className="text-amber-700 mb-3 block text-lg"
-							>
-								<span aria-hidden="true">🔧</span> Key Concepts
-								Demonstrated
-							</Label>
-							<Flex isWrapped gap="3">
-								<Flex
-									gap="2"
-									align="center"
-									className="bg-amber-50 border border-amber-900 p-2 rounded-lg hover:bg-amber-100 transition-colors"
-								>
-									<Label className="text-amber-800 font-medium">
-										Algebraic Data Types
-									</Label>
-								</Flex>
-								<Flex
-									gap="2"
-									align="center"
-									className="bg-amber-50 border border-amber-900 p-2 rounded-lg hover:bg-amber-100 transition-colors"
-								>
-									<Label className="text-amber-800 font-medium">
-										Pattern Matching
-									</Label>
-								</Flex>
-								<Flex
-									gap="2"
-									align="center"
-									className="bg-amber-50 border border-amber-900 p-2 rounded-lg hover:bg-amber-100 transition-colors"
-								>
-									<Label className="text-amber-800 font-medium">
-										Recursive Functions
-									</Label>
-								</Flex>
-								<Flex
-									gap="2"
-									align="center"
-									className="bg-amber-50 border border-amber-900 p-2 rounded-lg hover:bg-amber-100 transition-colors"
-								>
-									<Label className="text-amber-800 font-medium">
-										Pure Functions
-									</Label>
-								</Flex>
-							</Flex>
-						</div>
+						</Block>
+						<Block icon="🔧" title="Concepts">
+							<ul className="flex flex-wrap gap-3">
+								<Chip>Algebraic Data Types</Chip>
+								<Chip>Pattern Matching</Chip>
+								<Chip>Recursion</Chip>
+								<Chip>Pure Functions</Chip>
+								<Chip>Immutable State</Chip>
+							</ul>
+						</Block>
 					</Flex>
 				</Section>
 				<Section title="Links & Resources">
