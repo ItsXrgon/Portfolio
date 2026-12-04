@@ -12,7 +12,7 @@ export default function Section({ title, children }: SectionProps) {
 		<Flex
 			isColumn
 			gap="1"
-			className="bg-white/90 backdrop-blur-md rounded-lg p-4 shadow-lg"
+			className="bg-white/60 backdrop-blur-lg rounded-lg p-4 shadow-lg"
 		>
 			<Label
 				as="h2"
@@ -20,7 +20,7 @@ export default function Section({ title, children }: SectionProps) {
 			>
 				{title}
 			</Label>
-			<div className="text-base text-gray-800">{children}</div>
+			<div className="text-base text-gray-900">{children}</div>
 		</Flex>
 	);
 }

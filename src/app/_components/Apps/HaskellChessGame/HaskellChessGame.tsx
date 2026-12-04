@@ -23,7 +23,7 @@ function Block({
 				as="h3"
 				size="lg"
 				weight="SemiBold"
-				className="text-amber-700 mb-3 block text-lg"
+				className="text-amber-900 mb-3 block text-lg"
 			>
 				<span aria-hidden="true">{icon}</span> {title}
 			</Label>
