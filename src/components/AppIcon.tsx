@@ -11,6 +11,7 @@ const appIconsMap = {
 	virtual_automata: "/assets/appicons/virtual-automata.png",
 	cgm_insights: "/assets/appicons/cgm-insights.svg",
 	guc_room_finder: "/assets/appicons/guc-room-finder.svg",
+	folder: "/assets/appicons/folder.svg",
 };
 export type AppIcons = keyof typeof appIconsMap;
 

@@ -60,5 +60,9 @@
 		"open": "Open",
 		"close": "Close",
 		"refresh": "Refresh"
+	},
+	"folder": {
+		"apps_in": "Apps in {{name}}",
+		"empty": "This folder is empty."
 	}
 }

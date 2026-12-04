@@ -10,7 +10,7 @@ const loading = () => (
 	</div>
 );
 
-const AppsMap: Record<string, ComponentType> = {
+const AppsMap: Record<string, ComponentType<{ appId: string }>> = {
 	Curaflow: dynamic(
 		() => import("@/app/_components/Apps/Curaflow/Curaflow"),
 		{
@@ -53,6 +53,10 @@ const AppsMap: Record<string, ComponentType> = {
 		() => import("@/app/_components/Apps/CgmInsights/CgmInsights"),
 		{ loading },
 	),
+	"Mini Projects": dynamic(
+		() => import("@/app/_components/Apps/Folder/Folder"),
+		{ loading },
+	),
 	"GUC Room Finder": dynamic(
 		() => import("@/app/_components/Apps/GucRoomFinder/GucRoomFinder"),
 		{ loading },
@@ -68,7 +72,7 @@ export default function Content({ windowId }: { windowId: string }) {
 	return (
 		<div dir={i18n.dir()} className="h-full w-full">
 			{Component ? (
-				<Component />
+				<Component appId={windowId} />
 			) : (
 				<div className="text-white">This is a default page!</div>
 			)}

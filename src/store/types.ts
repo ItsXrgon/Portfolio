@@ -20,6 +20,10 @@ export interface DesktopApp {
 	 * The position of the app on the desktop
 	 */
 	position: number;
+	/**
+	 * The ID of the folder app this app is listed in; it is then hidden from the desktop
+	 */
+	folder?: string;
 }
 
 /**

@@ -17,7 +17,7 @@ const reducers = combineReducers({
 
 // Bump when the persisted shape changes. State older than
 // OLDEST_MIGRATABLE_VERSION is discarded; newer state has its apps synced.
-const PERSIST_VERSION = 4;
+const PERSIST_VERSION = 5;
 const OLDEST_MIGRATABLE_VERSION = 3;
 
 type PersistedRoot = PersistedState & { apps?: AppsState };

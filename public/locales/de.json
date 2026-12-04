@@ -1,1 +1,6 @@
-{}
+{
+	"folder": {
+		"apps_in": "Apps in {{name}}",
+		"empty": "Dieser Ordner ist leer."
+	}
+}

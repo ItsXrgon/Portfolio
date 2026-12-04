@@ -2,6 +2,7 @@ import { DesktopApp } from "@/store/types";
 
 /**
  * Initial desktop apps. Position is the grid cell index (column-major).
+ * Apps with a `folder` are listed inside that folder app instead of the desktop.
  * IDs must not be integer-like: JS sorts those keys numerically.
  */
 export const initialApps: Record<string, DesktopApp> = {
@@ -40,12 +41,14 @@ export const initialApps: Record<string, DesktopApp> = {
 		name: "Xrbot - Discord Bot",
 		icon: "xrbot",
 		position: 5,
+		folder: "mini-projects",
 	},
 	"haskell-chess-game": {
 		id: "haskell-chess-game",
 		name: "Haskell Chess Game",
 		icon: "haskell_chess_game",
 		position: 6,
+		folder: "mini-projects",
 	},
 	"virtual-automata": {
 		id: "virtual-automata",
@@ -63,6 +66,12 @@ export const initialApps: Record<string, DesktopApp> = {
 		id: "guc-room-finder",
 		name: "GUC Room Finder",
 		icon: "guc_room_finder",
-		position: 9,
+		position: 6,
+	},
+	"mini-projects": {
+		id: "mini-projects",
+		name: "Mini Projects",
+		icon: "folder",
+		position: 5,
 	},
 } as const;

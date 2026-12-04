@@ -33,9 +33,31 @@ describe("syncWithInitialApps", () => {
 			[first!.id]: { ...first!, position: second!.position },
 		};
 		const synced = syncWithInitialApps(persisted);
-		const positions = Object.values(synced).map((app) => app.position);
+		const positions = Object.values(synced)
+			.filter((app) => !app.folder)
+			.map((app) => app.position);
 
 		expect(synced[first!.id]!.position).toBe(second!.position);
 		expect(new Set(positions).size).toBe(positions.length);
+	});
+});
+
+describe("syncWithInitialApps with folders", () => {
+	it("lets a new app take the slot of an app moved into a folder", () => {
+		const [folderedId, foldered] = Object.entries(initialApps).find(
+			([, app]) => app.folder,
+		)!;
+		const folder = initialApps[foldered.folder!]!;
+		const persisted: AppsState = {
+			[folderedId]: {
+				...foldered,
+				folder: undefined,
+				position: folder.position,
+			},
+		};
+		const synced = syncWithInitialApps(persisted);
+
+		expect(synced[folderedId]!.folder).toBe(foldered.folder);
+		expect(synced[folder.id]!.position).toBe(folder.position);
 	});
 });

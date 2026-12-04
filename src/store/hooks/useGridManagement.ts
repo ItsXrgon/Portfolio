@@ -28,7 +28,8 @@ export function useGridManagement() {
 	 */
 	const getAppByPosition = useCallback(
 		(position: number) => {
-			return apps.find((app) => app.position === position)?.id;
+			return apps.find((app) => !app.folder && app.position === position)
+				?.id;
 		},
 		[apps],
 	);
