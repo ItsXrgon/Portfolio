@@ -12,23 +12,21 @@ export default function Section({
 	children: ReactNode;
 }) {
 	return (
-		<Flex isColumn gap="0">
-			<Flex className="h-10" align="end">
-				<Label size="2xl" weight="Bold" className="text-black h-7">
-					{title}
-				</Label>
-			</Flex>
-			<Flex className="h-10" align="end">
-				<Label size="xl" weight="Medium" className="text-black h-6">
-					{subtitle}
-				</Label>
-			</Flex>
-			<Flex
-				className="leading-10 break-words whitespace-pre-line items-end pt-3 -mb-3"
-				align="end"
+		<Flex isColumn gap="2" className="min-w-0 flex-1">
+			<Label
+				as="h2"
+				size="2xl"
+				weight="Bold"
+				className="text-black tracking-normal border-b border-black/20 pb-1"
 			>
+				{title}
+			</Label>
+			<Label as="p" size="lg" weight="Medium" className="text-slate-700">
+				{subtitle}
+			</Label>
+			<div className="text-slate-900 leading-relaxed text-lg break-words">
 				{children}
-			</Flex>
+			</div>
 		</Flex>
 	);
 }
