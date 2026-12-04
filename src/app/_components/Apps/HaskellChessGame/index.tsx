@@ -61,7 +61,7 @@ export default function HaskellChessGame() {
 
 	return (
 		<div
-			className="w-full h-full relative bg-white font-chess chessboard-scrollbar rounded-lg overflow-hidden"
+			className="w-full h-full relative bg-white font-chess chessboard-scrollbar overflow-hidden"
 			ref={ref}
 		>
 			<Chessboard appRef={ref} />

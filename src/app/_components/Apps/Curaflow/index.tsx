@@ -19,11 +19,11 @@ import "./index.css";
 
 export default function Curaflow() {
 	return (
-		<Flex className="h-full w-full rounded-lg curaflow-scrollbar font-sketchy overflow-hidden">
+		<Flex className="h-full w-full curaflow-scrollbar font-sketchy overflow-hidden">
 			<Flex
 				isColumn
 				gap="3"
-				className="w-full h-full gap-4 overflow-y-auto bg-gray-50 p-4 rounded-xl shadow-lg border border-gray-200 dark:bg-gray-900 dark:border-gray-700 font-curaflow curaflow-scrollbar"
+				className="w-full h-full gap-4 overflow-y-auto bg-gray-50 p-4 dark:bg-gray-900 font-curaflow curaflow-scrollbar"
 			>
 				<AppHeader />
 				<Flex isColumn gap="2" align="center" isWrapped>

@@ -28,7 +28,7 @@ export function TitleBarContextMenu({
 		useWindowManagement(appId);
 
 	if (!window) {
-		return null;
+		return children;
 	}
 
 	return (

@@ -18,7 +18,7 @@ export default function Terminal() {
 	return (
 		<Flex
 			isColumn
-			className="h-full w-full bg-[#181c1f] p-4 rounded-lg terminal-font terminal-scrollbar overflow-hidden"
+			className="h-full w-full bg-[#181c1f] p-4 terminal-font terminal-scrollbar overflow-hidden"
 			onClick={handleFocusInput}
 		>
 			<TerminalOutput history={history} />

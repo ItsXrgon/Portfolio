@@ -2,8 +2,6 @@ import dynamic from "next/dynamic";
 import { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useWindow } from "@/store";
-
 const loading = () => (
 	<div className="flex h-full w-full items-center justify-center text-white/70">
 		Loading…
@@ -52,11 +50,16 @@ const AppsMap: Record<string, ComponentType<{ appId: string }>> = {
 	),
 };
 
-export default function Content({ windowId }: { windowId: string }) {
-	const window = useWindow(windowId);
+export default function Content({
+	name,
+	windowId,
+}: {
+	name: string;
+	windowId: string;
+}) {
 	// RTL applies to app content only; follows the resolved language
 	const { i18n } = useTranslation();
-	const Component = window ? AppsMap[window.name] : undefined;
+	const Component = AppsMap[name];
 
 	return (
 		<div dir={i18n.dir()} className="h-full w-full">

@@ -23,6 +23,7 @@ export function useResponsiveWindow({
 	setLocalSize,
 }: UseResponsiveWindowProps) {
 	const window = useWindow(windowId);
+	const exists = !!window;
 	const isMaximized = useMemo(() => window?.isMaximized, [window]);
 	const isMinimized = useMemo(() => window?.isMinimized, [window]);
 	const { width: screenWidth, height: screenHeight } = useScreenSize();
@@ -36,7 +37,7 @@ export function useResponsiveWindow({
 
 	// Adjust window bounds when screen size changes
 	useEffect(() => {
-		if (!isMaximized && !isMinimized) {
+		if (exists && !isMaximized && !isMinimized) {
 			const { position: adjustedPosition, size: adjustedSize } =
 				validateAndAdjustWindowBounds(
 					localPosition,
@@ -58,6 +59,7 @@ export function useResponsiveWindow({
 			}
 		}
 	}, [
+		exists,
 		screenWidth,
 		screenHeight,
 		isMaximized,

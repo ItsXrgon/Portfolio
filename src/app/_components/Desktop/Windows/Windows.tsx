@@ -1,3 +1,4 @@
+import { AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
 import { useWindowsIds } from "@/store";
@@ -10,11 +11,15 @@ export default function Windows() {
 	// Windows restored on load shouldn't steal focus; newly opened ones should
 	const [restoredIds] = useState(() => new Set(windowsIds));
 
-	return windowsIds.map((windowId) => (
-		<Window
-			windowId={windowId}
-			key={windowId}
-			autoFocus={!restoredIds.has(windowId)}
-		/>
-	));
+	return (
+		<AnimatePresence>
+			{windowsIds.map((windowId) => (
+				<Window
+					windowId={windowId}
+					key={windowId}
+					autoFocus={!restoredIds.has(windowId)}
+				/>
+			))}
+		</AnimatePresence>
+	);
 }

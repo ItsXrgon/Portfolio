@@ -18,7 +18,7 @@ export default function Close({ windowId }: { windowId: string }) {
 		<button
 			type="button"
 			aria-label={t("context_menu.close")}
-			className="cursor-pointer h-full px-2 text-window-header-icon-default hover:bg-red-700/90 hover:backdrop-blur-md active:bg-red-500/90 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+			className="cursor-pointer h-full px-2 transition-colors hover:bg-red-600 hover:text-white active:bg-red-700 active:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-current"
 			onClick={handleClose}
 		>
 			<X size={24} aria-hidden="true" />

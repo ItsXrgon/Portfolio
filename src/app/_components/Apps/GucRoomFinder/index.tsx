@@ -84,7 +84,7 @@ const STACK = [
 
 export default function GucRoomFinder() {
 	return (
-		<div className="h-full w-full overflow-hidden rounded-lg campus-map font-room-finder room-finder-scrollbar">
+		<div className="h-full w-full overflow-hidden campus-map font-room-finder room-finder-scrollbar">
 			<Flex
 				isColumn
 				gap="6"

@@ -19,7 +19,7 @@ export default function Minimize({ windowId }: { windowId: string }) {
 			type="button"
 			aria-label={t("context_menu.minimize")}
 			onClick={handleMinimize}
-			className="cursor-pointer h-full px-2 text-window-header-icon-default hover:bg-white/60 hover:backdrop-blur-md active:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+			className="cursor-pointer h-full px-2 transition-colors hover:bg-current/15 active:bg-current/25 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-current"
 		>
 			<Minus size={24} aria-hidden="true" />
 		</button>

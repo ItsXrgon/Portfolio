@@ -34,7 +34,7 @@ export default function Folder({ appId }: { appId: string }) {
 	const apps = useApps().filter((app) => app.folder === appId);
 
 	return (
-		<div className="h-full w-full overflow-y-auto rounded-lg bg-slate-50 p-4 sm:p-6">
+		<div className="h-full w-full overflow-y-auto bg-slate-50 p-4 sm:p-6">
 			<Label
 				as="h1"
 				size="lg"

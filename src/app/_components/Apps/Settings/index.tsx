@@ -47,7 +47,7 @@ export default function Settings() {
 
 	return (
 		<Flex
-			className="h-full w-full rounded-lg blueprint-scrollbar font-sketchy overflow-hidden"
+			className="h-full w-full blueprint-scrollbar font-sketchy overflow-hidden"
 			style={{
 				backgroundColor: "#183153",
 				backgroundImage:

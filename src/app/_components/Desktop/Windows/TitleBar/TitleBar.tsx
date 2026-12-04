@@ -10,27 +10,31 @@ import {
 import { Flex, Label } from "@/components";
 import { AppIcon } from "@/components/AppIcon";
 import { cn } from "@/lib/utils";
-import { useWindow, useWindowManagement } from "@/store";
+import { useWindowManagement } from "@/store";
+import { DesktopWindow } from "@/store/types";
 
+import { WindowTheme } from "../windowThemes";
 import Close from "./Buttons/Close";
 import Minimize from "./Buttons/Minimize";
 import Restore from "./Buttons/Restore";
 import { TitleBarContextMenu } from "./TitleBarContextMenu";
 
 export default function TitleBar({
-	windowId,
+	window,
+	theme,
 	localPosition,
 	localSize,
 	setLocalPosition,
 	setLocalSize,
 }: {
-	windowId: string;
+	window: DesktopWindow;
+	theme: WindowTheme;
 	localPosition: { x: number; y: number };
 	setLocalPosition: Dispatch<SetStateAction<{ x: number; y: number }>>;
 	localSize: { width: number; height: number };
 	setLocalSize: Dispatch<SetStateAction<{ width: number; height: number }>>;
 }) {
-	const window = useWindow(windowId)!;
+	const windowId = window.id;
 
 	const [previousState, setPreviousState] = useState({
 		size: window.size,
@@ -84,10 +88,8 @@ export default function TitleBar({
 				align="center"
 				justify="between"
 				className={cn(
-					"dragHandle h-9 overflow-hidden relative bg-window-frame text-window-header-text",
-					{
-						"rounded-t-md": !isMaximized,
-					},
+					"dragHandle h-9 shrink-0 overflow-hidden relative",
+					theme.light ? "text-white" : "text-slate-900",
 				)}
 			>
 				<AppIcon
@@ -110,7 +112,10 @@ export default function TitleBar({
 					onContextMenu={(e) => e.stopPropagation()}
 				>
 					<Minimize windowId={windowId} />
-					<Restore handleMinMax={handleMinMax} windowId={windowId} />
+					<Restore
+						handleMinMax={handleMinMax}
+						isMaximized={isMaximized}
+					/>
 					<Close windowId={windowId} />
 				</Flex>
 			</Flex>

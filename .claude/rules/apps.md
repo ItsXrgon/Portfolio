@@ -30,6 +30,7 @@ Rules:
 - Apps don't import from other apps. Put shared UI in `src/components/`.
 - `Content.tsx` imports the folder: `import("@/app/_components/Apps/<AppName>")`.
 - Each app has its own theme that fits its project. Keep text contrast at or above 4.5:1.
+- Give each app a title bar colour in `src/app/_components/Desktop/Windows/windowThemes.ts` (keyed by app id) that matches its theme; set `light` so the title text contrasts.
 
 ## App accessibility
 

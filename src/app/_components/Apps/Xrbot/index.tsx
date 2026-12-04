@@ -92,11 +92,11 @@ const SCREENSHOTS = [
 
 export default function Xrbot() {
 	return (
-		<Flex className="h-full w-full rounded-lg xrbot-scrollbar font-xrbot overflow-hidden">
+		<Flex className="h-full w-full xrbot-scrollbar font-xrbot overflow-hidden">
 			<Flex
 				isColumn
 				gap="6"
-				className="w-full h-full overflow-y-auto bg-gradient-to-br from-[#2C2F33] to-[#23272A] p-4 sm:p-14 rounded-xl shadow-2xl border border-[#5865F2]/20 font-xrbot xrbot-scrollbar"
+				className="w-full h-full overflow-y-auto bg-gradient-to-br from-[#2C2F33] to-[#23272A] p-4 sm:p-14 font-xrbot xrbot-scrollbar"
 			>
 				<Flex isColumn gap="4" align="center" className="text-center">
 					<Flex align="center" justify="center" gap="3">

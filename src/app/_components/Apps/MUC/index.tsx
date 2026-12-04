@@ -117,11 +117,11 @@ function Tech({
 
 export default function MUC() {
 	return (
-		<Flex className="h-full w-full rounded-lg muc-scrollbar font-muc overflow-hidden">
+		<Flex className="h-full w-full muc-scrollbar font-muc overflow-hidden">
 			<Flex
 				isColumn
 				gap="6"
-				className="w-full h-full overflow-y-auto muc-paper p-4 sm:p-14 rounded-xl shadow-lg border font-muc muc-scrollbar"
+				className="w-full h-full overflow-y-auto muc-paper p-4 sm:p-14 font-muc muc-scrollbar"
 			>
 				<AppHeader />
 				<Section title="Project Overview">

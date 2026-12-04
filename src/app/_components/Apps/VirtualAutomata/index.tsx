@@ -107,7 +107,7 @@ function Chip({ children }: { children: ReactNode }) {
 
 export default function VirtualAutomata() {
 	return (
-		<div className="relative w-full h-full paper-bg rounded-lg font-automata automata-scrollbar">
+		<div className="relative w-full h-full paper-bg font-automata automata-scrollbar">
 			<Flex
 				isColumn
 				className="@container w-full h-full overflow-y-auto relative p-4 sm:p-14"
