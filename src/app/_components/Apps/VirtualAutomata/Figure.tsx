@@ -10,7 +10,7 @@ export default function Figure({
 	caption: string;
 }) {
 	return (
-		<figure className="relative w-full max-w-[360px] shrink-0 self-center">
+		<figure className="relative order-first w-full max-w-90 shrink-0 self-center @2xl:order-0 @2xl:w-[320px] @2xl:self-start">
 			<Image
 				src={src}
 				alt={alt}

@@ -40,6 +40,59 @@ const LINKS = [
 	},
 ];
 
+// Decorative DFA: q0 -a-> q1 (accepting), with a b-loop on q0
+function StateDiagram() {
+	return (
+		<svg
+			aria-hidden="true"
+			viewBox="0 -4 220 74"
+			className="mx-auto mb-4 h-14 w-auto text-slate-700"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.5"
+		>
+			<defs>
+				<marker
+					id="va-arrow"
+					viewBox="0 0 10 10"
+					refX="9"
+					refY="5"
+					markerWidth="6"
+					markerHeight="6"
+					orient="auto"
+				>
+					<path d="M0 0 10 5 0 10z" fill="currentColor" />
+				</marker>
+			</defs>
+			<path d="M4 45h26" markerEnd="url(#va-arrow)" />
+			<circle cx="55" cy="45" r="22" />
+			<path d="M45 24c-4-20 24-20 20 0" markerEnd="url(#va-arrow)" />
+			<path d="M78 45h86" markerEnd="url(#va-arrow)" />
+			<circle cx="190" cy="45" r="22" />
+			<circle cx="190" cy="45" r="17" />
+			<g
+				fill="currentColor"
+				stroke="none"
+				fontSize="13"
+				fontFamily="serif"
+			>
+				<text x="47" y="50">
+					q₀
+				</text>
+				<text x="182" y="50">
+					q₁
+				</text>
+				<text x="117" y="39">
+					a
+				</text>
+				<text x="52" y="8">
+					b
+				</text>
+			</g>
+		</svg>
+	);
+}
+
 function Divider() {
 	return <hr className="my-8 border-black/40" />;
 }
@@ -57,9 +110,10 @@ export default function VirtualAutomata() {
 		<div className="relative w-full h-full paper-bg rounded-lg font-automata automata-scrollbar">
 			<Flex
 				isColumn
-				className="w-full h-full overflow-y-auto relative p-4 sm:p-14"
+				className="@container w-full h-full overflow-y-auto relative p-4 sm:p-14"
 			>
 				<header className="mb-8 text-center">
+					<StateDiagram />
 					<Label
 						as="p"
 						size="sm"
@@ -96,7 +150,7 @@ export default function VirtualAutomata() {
 
 				<Divider />
 
-				<Flex isWrapped gap="10" align="start">
+				<div className="flex flex-col gap-8 @2xl:flex-row @2xl:items-start">
 					<Section
 						title="Architecture"
 						subtitle="A native engine behind a VR front end"
@@ -118,7 +172,7 @@ export default function VirtualAutomata() {
 						alt="Layer diagram: the VR presentation layer and VR application logic layer form the VR application; the interop layer and core engine layer form the native engine. User actions and simulation requests flow down, simulation results and UI updates flow back up."
 						caption="Figure 1: Application structure"
 					/>
-				</Flex>
+				</div>
 
 				<Divider />
 
