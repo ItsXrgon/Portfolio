@@ -121,7 +121,7 @@ export default function MUC() {
 			<Flex
 				isColumn
 				gap="6"
-				className="w-full h-full overflow-y-auto bg-gradient-to-br from-slate-50 to-indigo-400 p-4 sm:p-14 rounded-xl shadow-lg border font-muc muc-scrollbar"
+				className="w-full h-full overflow-y-auto muc-paper p-4 sm:p-14 rounded-xl shadow-lg border font-muc muc-scrollbar"
 			>
 				<AppHeader />
 				<Section title="Project Overview">

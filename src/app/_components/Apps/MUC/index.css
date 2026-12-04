@@ -49,3 +49,35 @@
 .muc-scrollbar.dark * {
 	scrollbar-color: #4f46e5 #1e293b;
 }
+
+/* Engineering paper: 1mm-style minor grid, 10mm major grid */
+.muc-paper {
+	background-color: #f8fafc;
+	background-image:
+		linear-gradient(to right, #c7d2fe 1px, transparent 1px),
+		linear-gradient(to bottom, #c7d2fe 1px, transparent 1px),
+		linear-gradient(to right, #e0e7ff 1px, transparent 1px),
+		linear-gradient(to bottom, #e0e7ff 1px, transparent 1px);
+	background-size:
+		50px 50px,
+		50px 50px,
+		10px 10px,
+		10px 10px;
+}
+
+/* Ruler edge: minor ticks every 10px, major every 50px */
+.muc-ruler {
+	background-color: #fcd34d;
+	background-image:
+		repeating-linear-gradient(
+			to right,
+			#422006 0 1px,
+			transparent 1px 50px
+		),
+		repeating-linear-gradient(to right, #422006 0 1px, transparent 1px 10px);
+	background-size:
+		100% 60%,
+		100% 30%;
+	background-repeat: no-repeat;
+	border-top: 1px solid #b45309;
+}
