@@ -53,4 +53,10 @@ export const initialApps: Record<string, DesktopApp> = {
 		icon: "virtual_automata",
 		position: 7,
 	},
+	"cgm-insights": {
+		id: "cgm-insights",
+		name: "CGM Insights",
+		icon: "cgm_insights",
+		position: 8,
+	},
 } as const;

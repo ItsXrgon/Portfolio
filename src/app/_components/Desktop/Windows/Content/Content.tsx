@@ -49,6 +49,10 @@ const AppsMap: Record<string, ComponentType> = {
 		() => import("@/app/_components/Apps/VirtualAutomata/VirtualAutomata"),
 		{ loading },
 	),
+	"CGM Insights": dynamic(
+		() => import("@/app/_components/Apps/CgmInsights/CgmInsights"),
+		{ loading },
+	),
 };
 
 export default function Content({ windowId }: { windowId: string }) {

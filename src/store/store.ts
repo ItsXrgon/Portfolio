@@ -4,6 +4,8 @@ import { PersistedState, persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
 import appsReducer from "./slices/appsSlice";
+import { syncWithInitialApps } from "./slices/appsSlice/sync";
+import { AppsState } from "./slices/appsSlice/types";
 import taskbarReducer from "./slices/taskbarSlice";
 import windowsReducer from "./slices/windowsSlice";
 
@@ -13,8 +15,12 @@ const reducers = combineReducers({
 	windows: windowsReducer,
 });
 
-// Bump when the persisted shape changes; older saved state is discarded.
-const PERSIST_VERSION = 3;
+// Bump when the persisted shape changes. State older than
+// OLDEST_MIGRATABLE_VERSION is discarded; newer state has its apps synced.
+const PERSIST_VERSION = 4;
+const OLDEST_MIGRATABLE_VERSION = 3;
+
+type PersistedRoot = PersistedState & { apps?: AppsState };
 
 const persistConfig = {
 	key: "root",
@@ -22,10 +28,17 @@ const persistConfig = {
 	version: PERSIST_VERSION,
 	serialize: true,
 	debounce: 1000,
-	migrate: (state: PersistedState) =>
-		Promise.resolve(
-			state?._persist?.version === PERSIST_VERSION ? state : undefined,
-		),
+	migrate: (state: PersistedState) => {
+		const root = state as PersistedRoot | undefined;
+		const version = root?._persist?.version ?? -1;
+		if (!root?.apps || version < OLDEST_MIGRATABLE_VERSION) {
+			return Promise.resolve(undefined);
+		}
+		return Promise.resolve({
+			...root,
+			apps: syncWithInitialApps(root.apps),
+		} as PersistedState);
+	},
 };
 
 const persistedReducer = persistReducer(persistConfig, reducers);

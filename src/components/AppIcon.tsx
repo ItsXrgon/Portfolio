@@ -9,6 +9,7 @@ const appIconsMap = {
 	xrbot: "/assets/appicons/xrbot.png",
 	haskell_chess_game: "/assets/appicons/haskell-chess-game.png",
 	virtual_automata: "/assets/appicons/virtual-automata.png",
+	cgm_insights: "/assets/appicons/cgm-insights.svg",
 };
 export type AppIcons = keyof typeof appIconsMap;
 
