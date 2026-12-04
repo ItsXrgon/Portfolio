@@ -13,8 +13,8 @@ import {
 
 import { Flex, Image, Label } from "@/components";
 
-import AppHeader from "./AppHeader";
-import Section from "./Section";
+import AppHeader from "./components/AppHeader";
+import Section from "./components/Section";
 import "./index.css";
 
 export default function Curaflow() {

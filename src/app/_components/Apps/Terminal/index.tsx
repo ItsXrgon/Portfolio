@@ -2,10 +2,10 @@ import { useCallback, useRef } from "react";
 
 import { Flex } from "@/components";
 
-import TerminalInput from "./TerminalInput";
-import TerminalOutput from "./TerminalOutput";
+import TerminalInput from "./components/TerminalInput";
+import TerminalOutput from "./components/TerminalOutput";
+import useTerminalCommands from "./hooks/useTerminalCommands";
 import "./index.css";
-import useTerminalCommands from "./useTerminalCommands";
 
 export default function Terminal() {
 	const inputRef = useRef<HTMLInputElement | null>(null);

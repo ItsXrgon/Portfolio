@@ -10,8 +10,8 @@ import { ComponentType, ReactNode } from "react";
 
 import { Flex, Label } from "@/components";
 
-import AppHeader from "./AppHeader";
-import Section from "./Section";
+import AppHeader from "./components/AppHeader";
+import Section from "./components/Section";
 import "./index.css";
 
 const EXAMPLE = `import MultiUnitConverter from "multi-unit-converter";

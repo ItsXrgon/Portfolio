@@ -11,54 +11,43 @@ const loading = () => (
 );
 
 const AppsMap: Record<string, ComponentType<{ appId: string }>> = {
-	Curaflow: dynamic(
-		() => import("@/app/_components/Apps/Curaflow/Curaflow"),
-		{
-			loading,
-		},
-	),
-	Github: dynamic(() => import("@/app/_components/Apps/Github/Github"), {
+	Curaflow: dynamic(() => import("@/app/_components/Apps/Curaflow"), {
 		loading,
 	}),
-	Settings: dynamic(
-		() => import("@/app/_components/Apps/Settings/Settings"),
-		{
-			loading,
-		},
-	),
+	Github: dynamic(() => import("@/app/_components/Apps/Github"), {
+		loading,
+	}),
+	Settings: dynamic(() => import("@/app/_components/Apps/Settings"), {
+		loading,
+	}),
 	"Multi Unit Converter": dynamic(
-		() => import("@/app/_components/Apps/MUC/MUC"),
+		() => import("@/app/_components/Apps/MUC"),
 		{ loading },
 	),
 	"Xrbot - Discord Bot": dynamic(
-		() => import("@/app/_components/Apps/Xrbot/Xrbot"),
+		() => import("@/app/_components/Apps/Xrbot"),
 		{ loading },
 	),
 	"Haskell Chess Game": dynamic(
-		() =>
-			import("@/app/_components/Apps/HaskellChessGame/HaskellChessGame"),
+		() => import("@/app/_components/Apps/HaskellChessGame"),
 		{ loading },
 	),
-	Terminal: dynamic(
-		() => import("@/app/_components/Apps/Terminal/Terminal"),
-		{
-			loading,
-		},
-	),
+	Terminal: dynamic(() => import("@/app/_components/Apps/Terminal"), {
+		loading,
+	}),
 	"Virtual Automata": dynamic(
-		() => import("@/app/_components/Apps/VirtualAutomata/VirtualAutomata"),
+		() => import("@/app/_components/Apps/VirtualAutomata"),
 		{ loading },
 	),
 	"CGM Insights": dynamic(
-		() => import("@/app/_components/Apps/CgmInsights/CgmInsights"),
+		() => import("@/app/_components/Apps/CgmInsights"),
 		{ loading },
 	),
-	"Mini Projects": dynamic(
-		() => import("@/app/_components/Apps/Folder/Folder"),
-		{ loading },
-	),
+	"Mini Projects": dynamic(() => import("@/app/_components/Apps/Folder"), {
+		loading,
+	}),
 	"GUC Room Finder": dynamic(
-		() => import("@/app/_components/Apps/GucRoomFinder/GucRoomFinder"),
+		() => import("@/app/_components/Apps/GucRoomFinder"),
 		{ loading },
 	),
 };

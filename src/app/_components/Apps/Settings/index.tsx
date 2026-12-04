@@ -5,10 +5,10 @@ import { useTranslation } from "react-i18next";
 
 import { Flex, Label } from "@/components";
 
-import About from "./About/About";
-import Home from "./Home/Home";
-import Personalization from "./Theme/Personalization";
-import TimeAndLanguage from "./TimeAndLanguage/TimeAndLanguage";
+import About from "./components/About/About";
+import Home from "./components/Home/Home";
+import Personalization from "./components/Theme/Personalization";
+import TimeAndLanguage from "./components/TimeAndLanguage/TimeAndLanguage";
 import "./index.css";
 
 type SettingsTabs = "Home" | "Personalization" | "TimeAndLanguage" | "About";

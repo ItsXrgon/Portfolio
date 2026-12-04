@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { commands } from "./commands";
+import { commands } from "../services/commands";
 
 export default function useTerminalCommands() {
 	const [history, setHistory] = useState<string[]>([]);

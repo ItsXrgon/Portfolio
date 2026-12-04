@@ -6,7 +6,7 @@ import { useRepositories } from "@/lib/apis/useRepositories";
 
 import Repository from "./Repository";
 
-export default function Respositories() {
+export default function Repositories() {
 	const { repos } = useRepositories();
 
 	return (

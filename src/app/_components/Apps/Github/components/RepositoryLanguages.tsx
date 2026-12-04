@@ -5,7 +5,7 @@ import { Flex, Label } from "@/components";
 import { TGithubRepo } from "@/lib/apis/types";
 import { useRepositoryLanguages } from "@/lib/apis/useRepositoryLanguages";
 
-export default function RespositoryLanguages({ repo }: { repo: TGithubRepo }) {
+export default function RepositoryLanguages({ repo }: { repo: TGithubRepo }) {
 	const { languages } = useRepositoryLanguages(repo);
 
 	return (

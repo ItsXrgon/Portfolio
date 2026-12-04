@@ -3,9 +3,9 @@ import { ReactNode, useRef } from "react";
 
 import { Flex, Label } from "@/components";
 
-import AppHeader from "./AppHeader";
-import Chessboard from "./Chessboard";
-import Section from "./Section";
+import AppHeader from "./components/AppHeader";
+import Chessboard from "./components/Chessboard";
+import Section from "./components/Section";
 import "./index.css";
 
 function Block({

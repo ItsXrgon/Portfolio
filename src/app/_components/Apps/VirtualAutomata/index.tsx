@@ -3,8 +3,8 @@ import { ReactNode } from "react";
 
 import { Flex, Label } from "@/components";
 
-import Figure from "./Figure";
-import Section from "./Section";
+import Figure from "./components/Figure";
+import Section from "./components/Section";
 import "./index.css";
 
 const AUTOMATA = ["DFA", "NFA", "DPDA", "NPDA", "DTM", "NTM"];

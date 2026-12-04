@@ -1,7 +1,7 @@
 import { Flex } from "@/components";
 
-import Profile from "./Components/Profile";
-import Respositories from "./Components/Respositories";
+import Profile from "./components/Profile";
+import Repositories from "./components/Repositories";
 import "./index.css";
 
 export default function Github() {
@@ -13,7 +13,7 @@ export default function Github() {
 			/>
 			<Flex className="relative w-full h-full">
 				<Profile />
-				<Respositories />
+				<Repositories />
 			</Flex>
 		</div>
 	);

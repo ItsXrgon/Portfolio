@@ -4,7 +4,7 @@ import { BookMarked, GitFork, Star } from "lucide-react";
 import { Flex, Label } from "@/components";
 import { TGithubRepo } from "@/lib/apis/types";
 
-import RespositoryLanguages from "./RespositoryLanguages";
+import RepositoryLanguages from "./RepositoryLanguages";
 
 export default function Repository({
 	repository,
@@ -73,7 +73,7 @@ export default function Repository({
 					{repository.description}
 				</p>
 			)}
-			<RespositoryLanguages repo={repository} />
+			<RepositoryLanguages repo={repository} />
 		</motion.div>
 	);
 }
