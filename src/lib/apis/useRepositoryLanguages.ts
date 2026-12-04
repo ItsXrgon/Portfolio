@@ -18,7 +18,11 @@ export function useRepositoryLanguages(repository: TGithubRepo) {
 	});
 
 	return {
-		languages: languages || hardCodedLanguages[repository.node_id],
+		// Rate-limited or unknown repos fall back to the primary language
+		languages:
+			languages ||
+			hardCodedLanguages[repository.node_id] ||
+			(repository.language ? { [repository.language]: 1 } : {}),
 		isLanguagesLoading,
 		isLanguagesError,
 	};
