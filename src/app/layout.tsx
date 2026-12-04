@@ -6,6 +6,7 @@ import React, { ReactNode } from "react";
 
 import Taskbar from "@/app/_components/Taskbar/Taskbar";
 import { metadata } from "@/lib/metadata";
+import MotionProvider from "@/providers/MotionProvider";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import ReduxProvider from "@/providers/ReduxProvider";
 import SentryInit from "@/providers/SentryInit";
@@ -33,14 +34,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 					<React.StrictMode>
 						<ReactQueryProvider>
 							<ReduxProvider>
-								<main
-									style={{
-										height: "calc(100vh - 4rem)",
-									}}
-								>
-									{children}
-								</main>
-								<Taskbar />
+								<MotionProvider>
+									<main
+										style={{
+											height: "calc(100dvh - 4rem)",
+										}}
+									>
+										{children}
+									</main>
+									<Taskbar />
+								</MotionProvider>
 							</ReduxProvider>
 						</ReactQueryProvider>
 					</React.StrictMode>

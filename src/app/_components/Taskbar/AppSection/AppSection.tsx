@@ -52,12 +52,8 @@ export default function AppSection() {
 						strategy: rectSortingStrategy,
 					}}
 				>
-					{appsIds.map((appId, index) => (
-						<TaskbarAppIcon
-							appId={appId}
-							index={index}
-							key={appId}
-						/>
+					{appsIds.map((appId) => (
+						<TaskbarAppIcon appId={appId} key={appId} />
 					))}
 				</SortableContextProvider>
 			</DragAndDropProvider>

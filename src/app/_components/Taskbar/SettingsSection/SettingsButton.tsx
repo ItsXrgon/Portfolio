@@ -4,7 +4,7 @@ import { useCallback, useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { useWindow, useWindowManagement } from "@/store";
 
-const settingsAppId = "2";
+const settingsAppId = "settings";
 
 export default function SettingsButton() {
 	const settings = useWindow(settingsAppId);
@@ -23,8 +23,9 @@ export default function SettingsButton() {
 			className="h-full bg-transparent hover:bg-white/60 hover:backdrop-blur-md text-taskbar-icon-default hover:text-taskbar-icon-hover active:text-taskbar-icon-pressed"
 			onClick={handleOpenSettings}
 			ref={buttonRef}
+			aria-label="Settings"
 		>
-			<Settings className="size-6" />
+			<Settings className="size-6" aria-hidden="true" />
 		</Button>
 	);
 }

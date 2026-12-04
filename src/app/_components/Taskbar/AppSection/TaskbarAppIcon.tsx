@@ -10,13 +10,7 @@ import { useTaskbarApp, useWindow, useWindowManagement } from "@/store/hooks";
 import { TaskbarAppContextMenu } from "./TaskbarAppContextMenu";
 import { useTaskbarAppAnimation } from "./useTaskbarAppAnimation";
 
-export function TaskbarAppIcon({
-	appId,
-	index,
-}: {
-	appId: string;
-	index: number;
-}) {
+export function TaskbarAppIcon({ appId }: { appId: string }) {
 	const { openWindow, minimizeWindow, unMinimizeWindow } =
 		useWindowManagement(appId);
 	const window = useWindow(appId);
@@ -48,8 +42,8 @@ export function TaskbarAppIcon({
 		useSortable({
 			id: appId,
 			attributes: {
-				role: "taskbar-app",
-				tabIndex: index,
+				role: "button",
+				tabIndex: 0,
 			},
 		});
 
@@ -64,6 +58,8 @@ export function TaskbarAppIcon({
 		return null;
 	}
 
+	const state = !isWindowOpen ? "" : isMinimized ? ", minimized" : ", open";
+
 	return (
 		<TaskbarAppContextMenu appId={appId}>
 			<Flex
@@ -71,13 +67,20 @@ export function TaskbarAppIcon({
 				ref={setNodeRef}
 				id={`taskbar-app-${appId}`}
 				style={style}
+				{...listeners}
+				{...attributes}
 				onClick={() => onAppIconClick()}
+				onKeyDown={(e) => {
+					if (e.key === "Enter" || e.key === " ") {
+						e.preventDefault();
+						onAppIconClick();
+					}
+				}}
+				aria-label={`${taskbarApp.name}${state}`}
 				isColumn
 				align="center"
 				gap="1"
-				className="items-center py-2 px-1 rounded-sm relative overflow-hidden cursor-pointer"
-				{...listeners}
-				{...attributes}
+				className="items-center py-2 px-1 rounded-sm relative overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
 			>
 				{!isMinimized && isWindowOpen && (
 					<motion.div
@@ -110,7 +113,7 @@ export function TaskbarAppIcon({
 						icon={taskbarApp.icon}
 						width={40}
 						height={40}
-						alt={taskbarApp.name}
+						alt=""
 					/>
 				</motion.div>
 				{isWindowOpen && (

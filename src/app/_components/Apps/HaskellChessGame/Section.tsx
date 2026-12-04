@@ -12,9 +12,12 @@ export default function Section({ title, children }: SectionProps) {
 		<Flex
 			isColumn
 			gap="1"
-			className="backdrop-blur-md rounded-lg p-4 shadow-lg"
+			className="bg-white/90 backdrop-blur-md rounded-lg p-4 shadow-lg"
 		>
-			<Label className="text-lg font-semibold mb-1 text-amber-900">
+			<Label
+				as="h2"
+				className="text-lg font-semibold mb-1 text-amber-900"
+			>
 				{title}
 			</Label>
 			<div className="text-base text-gray-800">{children}</div>

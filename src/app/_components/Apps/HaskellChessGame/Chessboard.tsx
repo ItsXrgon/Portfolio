@@ -73,6 +73,7 @@ export default function Chessboard({
 
 	return (
 		<div
+			aria-hidden="true"
 			className="overflow-hidden absolute w-full h-full grid "
 			style={{
 				zIndex: 0,

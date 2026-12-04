@@ -60,10 +60,14 @@ type LabelVariantsEnum = keyof typeof labelVariants;
 type LabelWeightsEnum = keyof typeof labelWeights;
 type LabelTypographyEnum = keyof typeof labelSizes;
 
-interface LabelProps extends React.HTMLAttributes<HTMLLabelElement> {
+type LabelElement = "span" | "p" | "h1" | "h2" | "h3" | "h4" | "label";
+
+interface LabelProps extends React.HTMLAttributes<HTMLElement> {
 	variant?: LabelVariantsEnum;
 	size?: LabelTypographyEnum;
 	weight?: LabelWeightsEnum;
+	/** Rendered element; use a heading for section titles. */
+	as?: LabelElement;
 }
 
 export const Label: React.FC<LabelProps> = ({
@@ -71,6 +75,7 @@ export const Label: React.FC<LabelProps> = ({
 	variant = "default",
 	size = "md",
 	weight = "Normal",
+	as: Component = "span",
 	className,
 	...rest
 }) => {
@@ -82,8 +87,8 @@ export const Label: React.FC<LabelProps> = ({
 		className,
 	);
 	return (
-		<label className={mergedClassName} {...rest}>
+		<Component className={mergedClassName} {...rest}>
 			{children}
-		</label>
+		</Component>
 	);
 };

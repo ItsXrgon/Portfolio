@@ -94,11 +94,14 @@ export default function TitleBar({
 					icon={window.icon}
 					width={32}
 					height={32}
-					alt={window.name}
+					alt=""
 					className="ml-1"
 					onContextMenu={(e) => e.stopPropagation()}
 				/>
-				<Label className="absolute left-1/2 -translate-x-1/2">
+				<Label
+					id={`window-title-${windowId}`}
+					className="min-w-0 flex-1 truncate px-2 text-center"
+				>
 					{window.name}
 				</Label>
 				<Flex

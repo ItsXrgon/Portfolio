@@ -20,7 +20,7 @@ export default function HaskellChessGame() {
 			<Flex
 				isColumn
 				gap="10"
-				className="w-full h-full p-14 overflow-y-auto chessboard-scrollbar relative"
+				className="w-full h-full p-4 sm:p-14 overflow-y-auto chessboard-scrollbar relative"
 			>
 				<AppHeader />
 				<Section title="Project Overview">
@@ -46,11 +46,13 @@ export default function HaskellChessGame() {
 					<Flex isColumn gap="6">
 						<div className="pl-4 border-l-2 border-amber-900">
 							<Label
+								as="h3"
 								size="lg"
 								weight="SemiBold"
 								className="text-amber-700 mb-3 block text-lg"
 							>
-								♔ Core Game Logic
+								<span aria-hidden="true">♔</span> Core Game
+								Logic
 							</Label>
 							<ul className="list-disc list-inside space-y-2 text-gray-700 ml-2">
 								<li>
@@ -73,11 +75,13 @@ export default function HaskellChessGame() {
 						</div>
 						<div className="pl-4 border-l-2 border-amber-900">
 							<Label
+								as="h3"
 								size="lg"
 								weight="SemiBold"
 								className="text-amber-700 mb-3 block text-lg"
 							>
-								♖ Move Validation
+								<span aria-hidden="true">♖</span> Move
+								Validation
 							</Label>
 							<ul className="list-disc list-inside space-y-2 text-gray-700 ml-2">
 								<li>Legal move checking for all piece types</li>
@@ -93,11 +97,12 @@ export default function HaskellChessGame() {
 						</div>
 						<div className="pl-4 border-l-2 border-amber-900">
 							<Label
+								as="h3"
 								size="lg"
 								weight="SemiBold"
 								className="text-amber-700 mb-3 block text-lg"
 							>
-								♕ User Interface
+								<span aria-hidden="true">♕</span> User Interface
 							</Label>
 							<ul className="list-disc list-inside space-y-2 text-gray-700 ml-2">
 								<li>Terminal-based board visualization</li>
@@ -115,11 +120,13 @@ export default function HaskellChessGame() {
 					<Flex isColumn gap="6">
 						<div className="pl-4 border-l-2 border-amber-900">
 							<Label
+								as="h3"
 								size="lg"
 								weight="SemiBold"
 								className="text-amber-700 mb-3 block text-lg"
 							>
-								⚡ Functional Programming Approach
+								<span aria-hidden="true">⚡</span> Functional
+								Programming Approach
 							</Label>
 							<Label className="text-gray-700 leading-relaxed">
 								The project leverages Haskell&apos;s pure
@@ -132,11 +139,13 @@ export default function HaskellChessGame() {
 						</div>
 						<div className="pl-4 border-l-2 border-amber-900">
 							<Label
+								as="h3"
 								size="lg"
 								weight="SemiBold"
 								className="text-amber-700 mb-3 block text-lg"
 							>
-								🏗️ Data Structures
+								<span aria-hidden="true">🏗️</span> Data
+								Structures
 							</Label>
 							<Label className="text-gray-700 leading-relaxed">
 								The board is represented using tuples and lists,
@@ -152,11 +161,13 @@ export default function HaskellChessGame() {
 					<Flex isColumn gap="6">
 						<div className="pl-4 border-l-2 border-amber-900">
 							<Label
+								as="h3"
 								size="lg"
 								weight="SemiBold"
 								className="text-amber-700 mb-3 block text-lg"
 							>
-								💻 Programming Language
+								<span aria-hidden="true">💻</span> Programming
+								Language
 							</Label>
 							<Flex isWrapped gap="4">
 								<Flex
@@ -164,7 +175,7 @@ export default function HaskellChessGame() {
 									align="center"
 									className="bg-amber-50 border border-amber-900 p-3 rounded-lg hover:bg-amber-100 transition-colors"
 								>
-									<HaskellOriginal />
+									<HaskellOriginal aria-hidden="true" />
 									<Label className="text-lg font-semibold text-amber-800">
 										Haskell
 									</Label>
@@ -173,11 +184,13 @@ export default function HaskellChessGame() {
 						</div>
 						<div className="pl-4 border-l-2 border-amber-900">
 							<Label
+								as="h3"
 								size="lg"
 								weight="SemiBold"
 								className="text-amber-700 mb-3 block text-lg"
 							>
-								🔧 Key Concepts Demonstrated
+								<span aria-hidden="true">🔧</span> Key Concepts
+								Demonstrated
 							</Label>
 							<Flex isWrapped gap="3">
 								<Flex
@@ -224,9 +237,11 @@ export default function HaskellChessGame() {
 					<a
 						href="https://github.com/ItsXrgon/Haskell-Chess-Game"
 						target="_blank"
-						className="text-blue-500 underline"
+						rel="noopener noreferrer"
+						className="text-blue-700 underline"
 					>
-						🔗 View on GitHub
+						<span aria-hidden="true">🔗</span> View on GitHub
+						<span className="sr-only"> (opens in a new tab)</span>
 					</a>
 				</Section>
 			</Flex>

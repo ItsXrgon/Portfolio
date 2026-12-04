@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DraggableData, Rnd, RndResizeCallback } from "react-rnd";
 
 import { useWindow, useWindowManagement } from "@/store";
@@ -9,13 +9,24 @@ import Content from "./Content/Content";
 import TitleBar from "./TitleBar/TitleBar";
 import { useResponsiveWindow } from "./useResponsiveWindow";
 
-export default function Window({ windowId }: { windowId: string }) {
+export default function Window({
+	windowId,
+	autoFocus = false,
+}: {
+	windowId: string;
+	autoFocus?: boolean;
+}) {
 	const window = useWindow(windowId)!;
 
 	const [dragging, setDragging] = useState(false);
 	const [localSize, setLocalSize] = useState(window.size);
 	const [localPosition, setLocalPosition] = useState(window.position);
 	const rndRef = useRef<Rnd>(null);
+	const dialogRef = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		if (autoFocus) dialogRef.current?.focus({ preventScroll: true });
+	}, [autoFocus]);
 
 	const { bringToFront, relocateWindow } = useWindowManagement(windowId);
 	const isMaximized = useMemo(() => window.isMaximized, [window]);
@@ -104,23 +115,31 @@ export default function Window({ windowId }: { windowId: string }) {
 			disableDragging={isMaximized}
 			className="shadow-lg"
 		>
-			<TitleBar
-				windowId={window.id}
-				localPosition={localPosition}
-				localSize={localSize}
-				setLocalPosition={setLocalPosition}
-				setLocalSize={setLocalSize}
-			/>
 			<div
-				className="bg-window-frame p-1 pt-0"
-				style={{
-					height: isMaximized
-						? "calc(100% - 36px)"
-						: localSize.height - 36,
-					width: "100%",
-				}}
+				ref={dialogRef}
+				role="dialog"
+				aria-labelledby={`window-title-${window.id}`}
+				tabIndex={-1}
+				className="h-full w-full outline-none"
 			>
-				<Content windowId={window.id} />
+				<TitleBar
+					windowId={window.id}
+					localPosition={localPosition}
+					localSize={localSize}
+					setLocalPosition={setLocalPosition}
+					setLocalSize={setLocalSize}
+				/>
+				<div
+					className="bg-window-frame p-1 pt-0"
+					style={{
+						height: isMaximized
+							? "calc(100% - 36px)"
+							: localSize.height - 36,
+						width: "100%",
+					}}
+				>
+					<Content windowId={window.id} />
+				</div>
 			</div>
 		</Rnd>
 	);

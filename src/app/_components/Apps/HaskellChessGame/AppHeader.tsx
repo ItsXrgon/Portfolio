@@ -7,13 +7,17 @@ export default function AppHeader() {
 		<Flex
 			align="center"
 			gap="3"
-			className="mb-4 backdrop-blur-md rounded-lg p-4 shadow-lg"
+			className="mb-4 bg-white/90 backdrop-blur-md rounded-lg p-4 shadow-lg"
 		>
-			<span style={{ fontSize: 40 }} role="img" aria-label="chess knight">
+			<span style={{ fontSize: 40 }} aria-hidden="true">
 				♞
 			</span>
-			<HaskellOriginal size={40} />
-			<Label className="text-2xl font-bold" style={{ color: "#5e5086" }}>
+			<HaskellOriginal size={40} aria-hidden="true" />
+			<Label
+				as="h1"
+				className="text-xl sm:text-2xl font-bold"
+				style={{ color: "#5e5086" }}
+			>
 				Haskell Chess Engine: A Functional Approach to Chess AI
 			</Label>
 		</Flex>

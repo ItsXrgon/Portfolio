@@ -36,8 +36,9 @@ export default function LanguageSelector() {
 						"h-full bg-transparent hover:bg-white/60 hover:backdrop-blur-md text-taskbar-icon-default hover:text-taskbar-icon-hover active:text-taskbar-icon-pressed",
 						open && "bg-white/60",
 					)}
+					aria-label="Language"
 				>
-					<Globe2 className="size-6" />
+					<Globe2 className="size-6" aria-hidden="true" />
 				</Button>
 			</DropdownMenuTrigger>
 			<AnimatePresence>

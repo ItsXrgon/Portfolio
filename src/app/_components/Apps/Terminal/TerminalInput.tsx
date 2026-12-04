@@ -30,6 +30,10 @@ export default function TerminalInput({
 				value={input}
 				onChange={(e) => setInput(e.target.value)}
 				onKeyDown={handleKeyDown}
+				aria-label="Terminal command"
+				autoCapitalize="off"
+				autoCorrect="off"
+				spellCheck={false}
 				autoFocus
 			/>
 		</Flex>
