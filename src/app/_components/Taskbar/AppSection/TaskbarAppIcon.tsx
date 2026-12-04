@@ -1,6 +1,6 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useMemo } from "react";
 
 import { Flex } from "@/components";
@@ -9,6 +9,8 @@ import { useTaskbarApp, useWindow, useWindowManagement } from "@/store/hooks";
 
 import { TaskbarAppContextMenu } from "./TaskbarAppContextMenu";
 import { useTaskbarAppAnimation } from "./useTaskbarAppAnimation";
+
+const hoverSpring = { type: "spring", stiffness: 500, damping: 30 } as const;
 
 export function TaskbarAppIcon({ appId }: { appId: string }) {
 	const { openWindow, minimizeWindow, unMinimizeWindow } =
@@ -80,66 +82,80 @@ export function TaskbarAppIcon({ appId }: { appId: string }) {
 				isColumn
 				align="center"
 				gap="1"
-				className="items-center py-2 px-1 rounded-sm relative overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
+				className="group relative cursor-pointer items-center rounded-md px-1.5 py-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
 			>
-				{!isMinimized && isWindowOpen && (
-					<motion.div
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						exit={{ opacity: 0 }}
-						transition={{ duration: 0.18 }}
-						className="absolute inset-0 rounded-md bg-white/60 backdrop-blur-md border border-white/30 shadow-md z-0"
-					/>
-				)}
+				<AnimatePresence>
+					{!isMinimized && isWindowOpen && (
+						<motion.div
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							exit={{ opacity: 0 }}
+							transition={{ duration: 0.18 }}
+							className="absolute inset-0 z-0 rounded-md border border-white/10 bg-white/10"
+						/>
+					)}
+				</AnimatePresence>
+				{/* Pops in when the app is added to the taskbar */}
 				<motion.div
-					key={
-						isWindowOpen && !isMinimized
-							? `open-${appId}`
-							: isMinimized
-								? `minimized-${appId}`
-								: `closed-${appId}`
-					}
-					initial={{ scale: 1, y: 0 }}
-					animate={animateProps}
-					transition={{
-						duration: 0.38,
-						times: [0, 0.3, 0.7, 1],
-						type: "tween",
-						ease: "easeInOut",
-					}}
-					style={{ display: "flex", zIndex: 10 }}
+					initial={{ scale: 0.4, opacity: 0 }}
+					animate={{ scale: 1, opacity: 1 }}
+					transition={{ type: "spring", stiffness: 500, damping: 28 }}
+					className="z-10 flex"
 				>
-					<AppIcon
-						icon={taskbarApp.icon}
-						width={40}
-						height={40}
-						alt=""
-					/>
-				</motion.div>
-				{isWindowOpen && (
 					<motion.div
-						initial={false}
-						animate={{
-							width: isMinimized ? 12 : 24,
-							backgroundColor: isMinimized
-								? "var(--taskbar-indicator-minimised)"
-								: "var(--taskbar-indicator-open)",
-							opacity: 1,
-						}}
-						exit={{ opacity: 0 }}
+						key={
+							isWindowOpen && !isMinimized
+								? `open-${appId}`
+								: isMinimized
+									? `minimized-${appId}`
+									: `closed-${appId}`
+						}
+						initial={{ scale: 1, y: 0 }}
+						animate={animateProps}
 						transition={{
-							type: "spring",
-							stiffness: 300,
-							damping: 25,
+							duration: 0.38,
+							times: [0, 0.3, 0.7, 1],
+							type: "tween",
+							ease: "easeInOut",
 						}}
-						className="absolute left-1/2 -translate-x-1/2"
-						style={{
-							height: 4,
-							borderRadius: 2,
-							bottom: -2,
-						}}
-					/>
-				)}
+						whileHover={{ y: -3, transition: hoverSpring }}
+						whileTap={{ scale: 0.88, transition: hoverSpring }}
+						className="flex"
+					>
+						<AppIcon
+							icon={taskbarApp.icon}
+							width={40}
+							height={40}
+							alt=""
+						/>
+					</motion.div>
+				</motion.div>
+				<AnimatePresence>
+					{isWindowOpen && (
+						<motion.div
+							initial={{ width: 0, opacity: 0 }}
+							animate={{
+								width: isMinimized ? 12 : 24,
+								backgroundColor: isMinimized
+									? "var(--taskbar-indicator-minimised)"
+									: "var(--taskbar-indicator-open)",
+								opacity: 1,
+							}}
+							exit={{ width: 0, opacity: 0 }}
+							transition={{
+								type: "spring",
+								stiffness: 300,
+								damping: 25,
+							}}
+							className="absolute left-1/2 -translate-x-1/2"
+							style={{
+								height: 4,
+								borderRadius: 2,
+								bottom: -2,
+							}}
+						/>
+					)}
+				</AnimatePresence>
 			</Flex>
 		</TaskbarAppContextMenu>
 	);

@@ -165,14 +165,7 @@ export default function Window({
 					if (name === "minimized") setHidden(true);
 				}}
 			>
-				<TitleBar
-					window={window}
-					theme={theme}
-					localPosition={localPosition}
-					localSize={localSize}
-					setLocalPosition={setLocalPosition}
-					setLocalSize={setLocalSize}
-				/>
+				<TitleBar window={window} theme={theme} />
 				<div className="min-h-0 flex-1 bg-white">
 					<Content name={window.name} windowId={window.id} />
 				</div>

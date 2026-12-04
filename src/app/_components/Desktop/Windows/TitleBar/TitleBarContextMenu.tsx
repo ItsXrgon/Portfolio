@@ -1,5 +1,5 @@
 import { Maximize, Minimize, Minus, X } from "lucide-react";
-import { PropsWithChildren, ReactNode } from "react";
+import { PropsWithChildren } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -13,20 +13,15 @@ import { useWindow, useWindowManagement } from "@/store/hooks";
 
 export function TitleBarContextMenu({
 	children,
-	extraOptions,
 	appId,
-}: PropsWithChildren<{
-	extraOptions?: ReactNode;
-	appId: string;
-}>) {
+}: PropsWithChildren<{ appId: string }>) {
 	const { t } = useTranslation();
 
 	const window = useWindow(appId);
-	const isMaximized = window?.isMaximized;
-	const isMinimized = window?.isMinimized;
 	const { minimizeWindow, closeWindow, toggleMinMax } =
 		useWindowManagement(appId);
 
+	// Closing windows keep rendering while they animate out
 	if (!window) {
 		return children;
 	}
@@ -35,40 +30,25 @@ export function TitleBarContextMenu({
 		<ContextMenu>
 			<ContextMenuTrigger>{children}</ContextMenuTrigger>
 			<ContextMenuContent className="w-64">
-				<ContextMenuItem
-					className="flex items-center gap-3"
-					onClick={toggleMinMax}
-					disabled={isMaximized}
-				>
-					{isMaximized ? (
-						<Minimize size={18} />
+				<ContextMenuItem onSelect={toggleMinMax}>
+					{window.isMaximized ? (
+						<Minimize aria-hidden="true" />
 					) : (
-						<Maximize size={18} />
+						<Maximize aria-hidden="true" />
 					)}
-					{isMaximized
-						? t("context_menu.restore")
-						: t("context_menu.maximize")}
+					{t(
+						window.isMaximized
+							? "context_menu.restore"
+							: "context_menu.maximize",
+					)}
 				</ContextMenuItem>
-				<ContextMenuItem
-					className="flex items-center gap-3"
-					onClick={minimizeWindow}
-					disabled={isMinimized}
-				>
-					<Minus size={18} />
+				<ContextMenuItem onSelect={minimizeWindow}>
+					<Minus aria-hidden="true" />
 					{t("context_menu.minimize")}
 				</ContextMenuItem>
-				{extraOptions && (
-					<>
-						{extraOptions}
-						<ContextMenuSeparator />
-					</>
-				)}
 				<ContextMenuSeparator />
-				<ContextMenuItem
-					className="flex items-center gap-3"
-					onClick={closeWindow}
-				>
-					<X size={18} />
+				<ContextMenuItem onSelect={closeWindow}>
+					<X aria-hidden="true" />
 					{t("context_menu.close")}
 				</ContextMenuItem>
 			</ContextMenuContent>

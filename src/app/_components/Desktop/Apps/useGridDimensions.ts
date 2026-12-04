@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 // Grid cell size in pixels
 const GRID_CELL_SIZE_WIDTH = 100;
-const GRID_CELL_SIZE_HEIGHT = 150;
+const GRID_CELL_SIZE_HEIGHT = 120;
 
 /**
  * Hook to calculate grid dimensions based on container size

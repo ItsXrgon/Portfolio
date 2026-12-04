@@ -2,5 +2,20 @@
 	"folder": {
 		"apps_in": "التطبيقات في {{name}}",
 		"empty": "هذا المجلد فارغ."
+	},
+	"context_menu": {
+		"maximize": "تكبير",
+		"minimize": "تصغير",
+		"restore": "استعادة",
+		"pin_to_taskbar": "تثبيت في شريط المهام",
+		"unpin_from_taskbar": "إلغاء التثبيت من شريط المهام",
+		"open_app": "فتح {{name}}",
+		"close_app": "إغلاق {{name}}",
+		"close": "إغلاق",
+		"refresh": "تحديث",
+		"show_desktop": "إظهار سطح المكتب",
+		"close_all": "إغلاق كل النوافذ",
+		"settings": "الإعدادات",
+		"view_source": "عرض الكود المصدري على GitHub"
 	}
 }

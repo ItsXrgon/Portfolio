@@ -19,7 +19,16 @@ export const windowsSlice = createSlice({
 		openWindow(state, action: PayloadAction<OpenWindowPayload>) {
 			const { appId, app, screenWidth, screenHeight } = action.payload;
 
-			if (state[appId]) {
+			// Re-opening an open app restores it and brings it to the front
+			const existing = state[appId];
+			if (existing) {
+				existing.isMinimized = false;
+				if (!isWindowOnTop(state, appId)) {
+					existing.zIndex = getNextZIndex(state);
+					if (existing.zIndex > Z_INDEX_COMPACT_THRESHOLD) {
+						compactZIndexes(state);
+					}
+				}
 				return;
 			}
 

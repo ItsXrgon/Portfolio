@@ -2,5 +2,20 @@
 	"folder": {
 		"apps_in": "Apps in {{name}}",
 		"empty": "Dieser Ordner ist leer."
+	},
+	"context_menu": {
+		"maximize": "Maximieren",
+		"minimize": "Minimieren",
+		"restore": "Wiederherstellen",
+		"pin_to_taskbar": "An Taskleiste anheften",
+		"unpin_from_taskbar": "Von Taskleiste lösen",
+		"open_app": "{{name}} öffnen",
+		"close_app": "{{name}} schließen",
+		"close": "Schließen",
+		"refresh": "Aktualisieren",
+		"show_desktop": "Desktop anzeigen",
+		"close_all": "Alle Fenster schließen",
+		"settings": "Einstellungen",
+		"view_source": "Quellcode auf GitHub ansehen"
 	}
 }

@@ -51,6 +51,17 @@ export const closeApp = createAsyncThunk(
 	},
 );
 
+// Thunk to close every open app
+export const closeAllApps = createAsyncThunk(
+	"apps/closeAllApps",
+	async (_: void, { dispatch, getState }) => {
+		const state = getState() as RootState;
+		for (const windowId of Object.keys(state.windows)) {
+			await dispatch(closeApp(windowId));
+		}
+	},
+);
+
 // Thunk to pin an app
 export const pinApp = createAsyncThunk(
 	"apps/pinApp",

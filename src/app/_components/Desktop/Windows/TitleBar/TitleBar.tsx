@@ -1,12 +1,3 @@
-import {
-	Dispatch,
-	SetStateAction,
-	useCallback,
-	useEffect,
-	useMemo,
-	useState,
-} from "react";
-
 import { Flex, Label } from "@/components";
 import { AppIcon } from "@/components/AppIcon";
 import { cn } from "@/lib/utils";
@@ -22,65 +13,13 @@ import { TitleBarContextMenu } from "./TitleBarContextMenu";
 export default function TitleBar({
 	window,
 	theme,
-	localPosition,
-	localSize,
-	setLocalPosition,
-	setLocalSize,
 }: {
 	window: DesktopWindow;
 	theme: WindowTheme;
-	localPosition: { x: number; y: number };
-	setLocalPosition: Dispatch<SetStateAction<{ x: number; y: number }>>;
-	localSize: { width: number; height: number };
-	setLocalSize: Dispatch<SetStateAction<{ width: number; height: number }>>;
 }) {
 	const windowId = window.id;
-
-	const [previousState, setPreviousState] = useState({
-		size: window.size,
-		position: window.position,
-	});
-
-	const { maximizeWindow, unMaximizeWindow } = useWindowManagement(windowId);
-	const isMaximized = useMemo(() => window.isMaximized, [window]);
-
-	useEffect(() => {
-		if (!isMaximized) {
-			setLocalSize(window.size);
-			setLocalPosition(window.position);
-		}
-	}, [
-		window.size,
-		window.position,
-		isMaximized,
-		setLocalSize,
-		setLocalPosition,
-	]);
-
-	const handleMaximize = useCallback(() => {
-		setPreviousState({ size: localSize, position: localPosition });
-		maximizeWindow();
-	}, [localSize, localPosition, maximizeWindow]);
-
-	const handleRestore = useCallback(() => {
-		unMaximizeWindow();
-		setLocalSize(previousState.size);
-		setLocalPosition(previousState.position);
-	}, [
-		unMaximizeWindow,
-		setLocalSize,
-		previousState.size,
-		previousState.position,
-		setLocalPosition,
-	]);
-
-	const handleMinMax = useCallback(() => {
-		if (isMaximized) {
-			handleRestore();
-		} else {
-			handleMaximize();
-		}
-	}, [isMaximized, handleMaximize, handleRestore]);
+	const isMaximized = window.isMaximized;
+	const { toggleMinMax } = useWindowManagement(windowId);
 
 	return (
 		<TitleBarContextMenu appId={window.id}>
@@ -113,7 +52,7 @@ export default function TitleBar({
 				>
 					<Minimize windowId={windowId} />
 					<Restore
-						handleMinMax={handleMinMax}
+						handleMinMax={toggleMinMax}
 						isMaximized={isMaximized}
 					/>
 					<Close windowId={windowId} />

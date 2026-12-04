@@ -1,8 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Pin, PinOff, X } from "lucide-react";
-import { PropsWithChildren, ReactNode, useState } from "react";
+import { PropsWithChildren, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AppIcon } from "@/components/AppIcon";
@@ -10,7 +9,6 @@ import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
-	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/DropDownMenu";
 import {
@@ -20,107 +18,96 @@ import {
 	useWindowManagement,
 } from "@/store";
 
+const LONG_PRESS_MS = 500;
+
 export function TaskbarAppContextMenu({
 	children,
-	extraOptions,
 	appId,
-}: PropsWithChildren<{
-	onClick?: () => void;
-	extraOptions?: ReactNode;
-	appId: string;
-}>) {
+}: PropsWithChildren<{ appId: string }>) {
 	const { t } = useTranslation();
 
-	const window = useWindow(appId);
-	const isWindowOpen = !!window;
+	const isWindowOpen = !!useWindow(appId);
 	const app = useTaskbarApp(appId);
-	const isPinned = app?.pinned;
 	const [open, setOpen] = useState(false);
+	const press = useRef<{
+		timer?: ReturnType<typeof setTimeout>;
+		x: number;
+		y: number;
+		fired: boolean;
+	}>({ x: 0, y: 0, fired: false });
 	const { pinToTaskbar, unpinFromTaskbar } = useTaskbarAppManagement(appId);
 	const { openWindow, closeWindow } = useWindowManagement(appId);
+
+	const cancelPress = () => clearTimeout(press.current.timer);
 
 	if (!app) {
 		return null;
 	}
 
 	return (
-		<DropdownMenu
-			open={open}
-			onOpenChange={() => {
-				setOpen(false);
-			}}
-		>
+		<DropdownMenu open={open} onOpenChange={setOpen}>
 			<DropdownMenuTrigger
+				asChild
+				onPointerDown={(e) => {
+					press.current.fired = false;
+					if (e.pointerType === "touch") {
+						press.current.x = e.clientX;
+						press.current.y = e.clientY;
+						press.current.timer = setTimeout(() => {
+							press.current.fired = true;
+							setOpen(true);
+						}, LONG_PRESS_MS);
+					}
+					// Stops Radix opening the menu on a plain click
+					e.preventDefault();
+				}}
+				onPointerMove={(e) => {
+					const { x, y } = press.current;
+					if (Math.hypot(e.clientX - x, e.clientY - y) > 8)
+						cancelPress();
+				}}
+				onPointerUp={cancelPress}
+				onPointerCancel={cancelPress}
+				// A long-press shouldn't also trigger the icon's click
+				onClickCapture={(e) => {
+					if (press.current.fired) e.stopPropagation();
+				}}
 				onContextMenu={(e) => {
 					e.preventDefault();
 					setOpen(true);
 				}}
-				asChild
 			>
 				{children}
 			</DropdownMenuTrigger>
-			<AnimatePresence>
-				<DropdownMenuContent sideOffset={10} asChild>
-					{open && (
-						<motion.div
-							initial={{ height: 0, opacity: 0 }}
-							animate={{ height: "auto", opacity: 1 }}
-							exit={{ height: 0, opacity: 0 }}
-							transition={{
-								type: "tween",
-								duration: 0.15,
-							}}
-							className="w-56"
-						>
-							{extraOptions && (
-								<>
-									{extraOptions}
-									<DropdownMenuSeparator />
-								</>
-							)}
-							{isPinned ? (
-								<DropdownMenuItem
-									className="flex items-center gap-3"
-									onClick={unpinFromTaskbar}
-								>
-									<PinOff width={24} height={24} />
-									{t("context_menu.unpin_from_taskbar")}
-								</DropdownMenuItem>
-							) : (
-								<DropdownMenuItem
-									className="flex items-center gap-3"
-									onClick={pinToTaskbar}
-								>
-									<Pin width={24} height={24} />
-									{t("context_menu.pin_to_taskbar")}
-								</DropdownMenuItem>
-							)}
-							{isWindowOpen ? (
-								<DropdownMenuItem
-									className="flex items-center gap-3"
-									onClick={closeWindow}
-								>
-									<X width={24} height={24} />
-									{t("context_menu.close")} {app.name}
-								</DropdownMenuItem>
-							) : (
-								<DropdownMenuItem
-									className="flex items-center gap-3"
-									onClick={openWindow}
-								>
-									<AppIcon
-										icon={app.icon}
-										width={24}
-										height={24}
-										alt=""
-									/>
-									{t("context_menu.open")} {app.name}
-								</DropdownMenuItem>
-							)}
-						</motion.div>
-					)}
-				</DropdownMenuContent>
-			</AnimatePresence>
+			<DropdownMenuContent sideOffset={10} className="w-64">
+				{isWindowOpen ? (
+					<DropdownMenuItem onSelect={closeWindow}>
+						<X aria-hidden="true" />
+						{t("context_menu.close_app", { name: app.name })}
+					</DropdownMenuItem>
+				) : (
+					<DropdownMenuItem onSelect={openWindow}>
+						<AppIcon
+							icon={app.icon}
+							width={20}
+							height={20}
+							alt=""
+						/>
+						{t("context_menu.open_app", { name: app.name })}
+					</DropdownMenuItem>
+				)}
+				{app.pinned ? (
+					<DropdownMenuItem onSelect={unpinFromTaskbar}>
+						<PinOff aria-hidden="true" />
+						{t("context_menu.unpin_from_taskbar")}
+					</DropdownMenuItem>
+				) : (
+					<DropdownMenuItem onSelect={pinToTaskbar}>
+						<Pin aria-hidden="true" />
+						{t("context_menu.pin_to_taskbar")}
+					</DropdownMenuItem>
+				)}
+			</DropdownMenuContent>
 		</DropdownMenu>
 	);
 }

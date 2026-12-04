@@ -52,17 +52,27 @@ describe("Windows Slice", () => {
 			expect(newState["test-app"]!.zIndex).toBe(1);
 		});
 
-		it("should not open window if it already exists", () => {
+		it("should restore and focus an existing window instead of recreating it", () => {
 			const existingState: WindowsState = {
 				"test-app": {
 					id: "test-app",
 					name: "Existing App",
 					icon: "settings",
 					isMaximized: false,
-					isMinimized: false,
+					isMinimized: true,
 					zIndex: 1,
 					position: { x: 100, y: 100 },
 					size: { width: 800, height: 600 },
+				},
+				other: {
+					id: "other",
+					name: "Other",
+					icon: "terminal",
+					isMaximized: false,
+					isMinimized: false,
+					zIndex: 2,
+					position: { x: 0, y: 0 },
+					size: { width: 400, height: 300 },
 				},
 			};
 
@@ -75,7 +85,11 @@ describe("Windows Slice", () => {
 
 			const newState = windowsSlice(existingState, action);
 
-			expect(newState["test-app"]).toEqual(existingState["test-app"]!);
+			expect(newState["test-app"]).toEqual({
+				...existingState["test-app"]!,
+				isMinimized: false,
+				zIndex: 3,
+			});
 		});
 
 		it("should assign correct z-index for multiple windows", () => {

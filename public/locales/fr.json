@@ -2,5 +2,20 @@
 	"folder": {
 		"apps_in": "Applications dans {{name}}",
 		"empty": "Ce dossier est vide."
+	},
+	"context_menu": {
+		"maximize": "Agrandir",
+		"minimize": "Réduire",
+		"restore": "Restaurer",
+		"pin_to_taskbar": "Épingler à la barre des tâches",
+		"unpin_from_taskbar": "Désépingler de la barre des tâches",
+		"open_app": "Ouvrir {{name}}",
+		"close_app": "Fermer {{name}}",
+		"close": "Fermer",
+		"refresh": "Actualiser",
+		"show_desktop": "Afficher le bureau",
+		"close_all": "Fermer toutes les fenêtres",
+		"settings": "Paramètres",
+		"view_source": "Voir le code source sur GitHub"
 	}
 }

@@ -1,5 +1,5 @@
-import { RefreshCcw } from "lucide-react";
-import { PropsWithChildren, ReactNode, useCallback } from "react";
+import { Code, Monitor, RefreshCcw, Settings } from "lucide-react";
+import { PropsWithChildren } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -9,36 +9,43 @@ import {
 	ContextMenuSeparator,
 	ContextMenuTrigger,
 } from "@/components/ui/ContextMenu";
+import { useTaskbarManagement, useWindowManagement } from "@/store/hooks";
 
-export function DesktopContextMenu({
-	children,
-	extraOptions,
-}: PropsWithChildren<{
-	extraOptions?: ReactNode;
-}>) {
+const SOURCE_URL = "https://github.com/ItsXrgon/Portfolio";
+
+export function DesktopContextMenu({ children }: PropsWithChildren) {
 	const { t } = useTranslation();
-
-	const handleRefreshClick = useCallback(() => {
-		window.location.reload();
-	}, []);
+	const { minimizeAllWindows } = useTaskbarManagement();
+	const { openWindow: openSettings } = useWindowManagement("settings");
 
 	return (
 		<ContextMenu>
-			<ContextMenuTrigger>{children}</ContextMenuTrigger>
+			<ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
 			<ContextMenuContent className="w-64">
-				<ContextMenuItem
-					className="flex items-center gap-3"
-					onClick={handleRefreshClick}
-				>
-					<RefreshCcw size={18} />
+				<ContextMenuItem onSelect={minimizeAllWindows}>
+					<Monitor aria-hidden="true" />
+					{t("context_menu.show_desktop")}
+				</ContextMenuItem>
+				<ContextMenuItem onSelect={openSettings}>
+					<Settings aria-hidden="true" />
+					{t("context_menu.settings")}
+				</ContextMenuItem>
+				<ContextMenuItem onSelect={() => window.location.reload()}>
+					<RefreshCcw aria-hidden="true" />
 					{t("context_menu.refresh")}
 				</ContextMenuItem>
-				{extraOptions && (
-					<>
-						{extraOptions}
-						<ContextMenuSeparator />
-					</>
-				)}
+				<ContextMenuSeparator />
+				<ContextMenuItem asChild>
+					<a
+						href={SOURCE_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Code aria-hidden="true" />
+						{t("context_menu.view_source")}
+						<span className="sr-only"> (opens in a new tab)</span>
+					</a>
+				</ContextMenuItem>
 			</ContextMenuContent>
 		</ContextMenu>
 	);

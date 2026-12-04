@@ -1,7 +1,7 @@
 "use client";
 
 import { Pin, PinOff, X } from "lucide-react";
-import { PropsWithChildren, ReactNode } from "react";
+import { PropsWithChildren } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AppIcon } from "@/components/AppIcon";
@@ -9,7 +9,6 @@ import {
 	ContextMenu,
 	ContextMenuContent,
 	ContextMenuItem,
-	ContextMenuSeparator,
 	ContextMenuTrigger,
 } from "@/components/ui/ContextMenu";
 import {
@@ -20,27 +19,18 @@ import {
 	useWindowManagement,
 } from "@/store/hooks";
 
-/**
- * Context menu for desktop apps.
- */
 export function DesktopAppContextMenu({
 	children,
 	appId,
-	extraOptions,
-}: PropsWithChildren<{
-	appId: string;
-	extraOptions?: ReactNode;
-}>) {
+}: PropsWithChildren<{ appId: string }>) {
 	const { t } = useTranslation();
 
 	const { openWindow, closeWindow } = useWindowManagement(appId);
 	const { pinToTaskbar, unpinFromTaskbar } = useTaskbarAppManagement(appId);
 
 	const app = useApp(appId);
-	const taskbarApp = useTaskbarApp(appId);
-	const window = useWindow(appId);
-	const isWindowOpen = !!window;
-	const isPinned = taskbarApp?.pinned;
+	const isPinned = useTaskbarApp(appId)?.pinned;
+	const isWindowOpen = !!useWindow(appId);
 
 	if (!app) {
 		return null;
@@ -50,48 +40,31 @@ export function DesktopAppContextMenu({
 		<ContextMenu>
 			<ContextMenuTrigger>{children}</ContextMenuTrigger>
 			<ContextMenuContent className="w-64">
-				{extraOptions && (
-					<>
-						{extraOptions}
-						<ContextMenuSeparator />
-					</>
+				{isWindowOpen ? (
+					<ContextMenuItem onSelect={closeWindow}>
+						<X aria-hidden="true" />
+						{t("context_menu.close_app", { name: app.name })}
+					</ContextMenuItem>
+				) : (
+					<ContextMenuItem onSelect={openWindow}>
+						<AppIcon
+							icon={app.icon}
+							width={20}
+							height={20}
+							alt=""
+						/>
+						{t("context_menu.open_app", { name: app.name })}
+					</ContextMenuItem>
 				)}
 				{isPinned ? (
-					<ContextMenuItem
-						className="flex items-center gap-3"
-						onClick={unpinFromTaskbar}
-					>
-						<PinOff size={18} />
+					<ContextMenuItem onSelect={unpinFromTaskbar}>
+						<PinOff aria-hidden="true" />
 						{t("context_menu.unpin_from_taskbar")}
 					</ContextMenuItem>
 				) : (
-					<ContextMenuItem
-						className="flex items-center gap-3"
-						onClick={pinToTaskbar}
-					>
-						<Pin size={18} />
+					<ContextMenuItem onSelect={pinToTaskbar}>
+						<Pin aria-hidden="true" />
 						{t("context_menu.pin_to_taskbar")}
-					</ContextMenuItem>
-				)}
-				{isWindowOpen ? (
-					<ContextMenuItem
-						className="flex items-center gap-3"
-						onClick={closeWindow}
-					>
-						<X size={18} />
-						{t("context_menu.close")} {app.name}
-					</ContextMenuItem>
-				) : (
-					<ContextMenuItem
-						className="flex items-center gap-3"
-						onClick={openWindow}
-					>
-						<AppIcon
-							icon={app.icon}
-							className="h-5 w-5"
-							alt={app.name}
-						/>
-						{t("context_menu.open")} {app.name}
 					</ContextMenuItem>
 				)}
 			</ContextMenuContent>

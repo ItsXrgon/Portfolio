@@ -57,9 +57,14 @@
 		"restore": "Restore",
 		"pin_to_taskbar": "Pin to Taskbar",
 		"unpin_from_taskbar": "Unpin from Taskbar",
-		"open": "Open",
+		"open_app": "Open {{name}}",
+		"close_app": "Close {{name}}",
 		"close": "Close",
-		"refresh": "Refresh"
+		"refresh": "Refresh",
+		"show_desktop": "Show desktop",
+		"close_all": "Close all windows",
+		"settings": "Settings",
+		"view_source": "View source on GitHub"
 	},
 	"folder": {
 		"apps_in": "Apps in {{name}}",

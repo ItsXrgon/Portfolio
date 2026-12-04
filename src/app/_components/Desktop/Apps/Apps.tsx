@@ -4,6 +4,7 @@ import { useCallback, useMemo } from "react";
 import DragAndDropProvider from "@/providers/DragAndDropProvider";
 import { useAppsIds, useGridManagement } from "@/store";
 
+import { DesktopContextMenu } from "../DesktopContextMenu";
 import DesktopGridSlot from "./DesktopGridSlot";
 import { useGridDimensions } from "./useGridDimensions";
 
@@ -44,16 +45,18 @@ export default function Apps() {
 
 	return (
 		<DragAndDropProvider DndContextProps={{ onDragEnd }}>
-			<div
-				ref={containerRef}
-				className="grid h-full w-full"
-				style={{
-					gridTemplateColumns: `repeat(${columnCount}, 1fr)`,
-					gridTemplateRows: `repeat(${rowCount}, 1fr)`,
-				}}
-			>
-				{...gridElements}
-			</div>
+			<DesktopContextMenu>
+				<div
+					ref={containerRef}
+					className="grid h-full w-full"
+					style={{
+						gridTemplateColumns: `repeat(${columnCount}, 1fr)`,
+						gridTemplateRows: `repeat(${rowCount}, 1fr)`,
+					}}
+				>
+					{...gridElements}
+				</div>
+			</DesktopContextMenu>
 		</DragAndDropProvider>
 	);
 }

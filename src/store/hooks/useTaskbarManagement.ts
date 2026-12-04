@@ -1,7 +1,9 @@
 import { useCallback, useMemo } from "react";
 
 import { reorderTaskbar } from "../slices/taskbarSlice";
+import { minimizeAllWindows as minimizeAll } from "../slices/windowsSlice/slice";
 import { useAppDispatch } from "../store";
+import { closeAllApps } from "../thunks";
 
 /**
  * Hook to manage taskbar-wide operations
@@ -21,10 +23,26 @@ export function useTaskbarManagement() {
 		[dispatch],
 	);
 
+	/**
+	 * Minimize every window ("Show desktop")
+	 */
+	const minimizeAllWindows = useCallback(() => {
+		dispatch(minimizeAll());
+	}, [dispatch]);
+
+	/**
+	 * Close every open window
+	 */
+	const closeAllWindows = useCallback(() => {
+		dispatch(closeAllApps());
+	}, [dispatch]);
+
 	return useMemo(
 		() => ({
 			reorderTaskbarApps,
+			minimizeAllWindows,
+			closeAllWindows,
 		}),
-		[reorderTaskbarApps],
+		[reorderTaskbarApps, minimizeAllWindows, closeAllWindows],
 	);
 }
