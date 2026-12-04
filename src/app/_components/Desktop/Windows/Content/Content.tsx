@@ -53,6 +53,10 @@ const AppsMap: Record<string, ComponentType> = {
 		() => import("@/app/_components/Apps/CgmInsights/CgmInsights"),
 		{ loading },
 	),
+	"GUC Room Finder": dynamic(
+		() => import("@/app/_components/Apps/GucRoomFinder/GucRoomFinder"),
+		{ loading },
+	),
 };
 
 export default function Content({ windowId }: { windowId: string }) {

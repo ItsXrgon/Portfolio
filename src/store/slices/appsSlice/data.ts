@@ -59,4 +59,10 @@ export const initialApps: Record<string, DesktopApp> = {
 		icon: "cgm_insights",
 		position: 8,
 	},
+	"guc-room-finder": {
+		id: "guc-room-finder",
+		name: "GUC Room Finder",
+		icon: "guc_room_finder",
+		position: 9,
+	},
 } as const;
